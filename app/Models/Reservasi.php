@@ -67,4 +67,38 @@ class Reservasi extends Model
     {
         return $this->status === 'approved';
     }
+
+    // Generate kode tiket reservasi secara otomatis
+    public static function generateKodeTiket(): string
+    {
+        $year = now('Asia/Jakarta')->format('Y');
+        $random = strtoupper(bin2hex(random_bytes(2)));
+        $kode = "LS-{$year}-{$random}";
+
+        while (static::query()->where('kode_tiket', $kode)->exists()) {
+            $random = strtoupper(bin2hex(random_bytes(2)));
+            $kode = "LS-{$year}-{$random}";
+        }
+
+        return $kode;
+    }
+
+    // Menghitung estimasi durasi reservasi
+    public function estimasiJam(): string
+    {
+        $mulai = \Carbon\Carbon::createFromFormat('H:i', $this->jam_mulai);
+        $selesai = \Carbon\Carbon::createFromFormat('H:i', $this->jam_selesai);
+
+        $menit = (int) $mulai->diffInMinutes($selesai);
+        $jam = intdiv($menit, 60);
+        $sisa = $menit % 60;
+
+        if ($jam === 0) {
+            return "{$sisa} menit";
+        }
+
+        return $sisa === 0
+            ? "{$jam} jam"
+            : "{$jam} jam {$sisa} menit";
+    }
 }

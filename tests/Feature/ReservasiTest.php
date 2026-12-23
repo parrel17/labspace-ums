@@ -222,4 +222,16 @@ class ReservasiTest extends TestCase
         }
     }
 
+    // Tahap 8: Integritas tiket
+
+    public function test_database_menolak_kode_tiket_yang_duplikat(): void
+    {
+        $salinan = $this->booking->replicate();
+
+        $this->expectException(
+            \Illuminate\Database\UniqueConstraintViolationException::class
+        );
+
+        $salinan->save();
+    }
 }

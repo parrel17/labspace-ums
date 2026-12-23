@@ -53,7 +53,8 @@ class ReservasiTest extends TestCase
         )->exists();
     }
 
-    // TAHAP 1: Irisan jam
+    // Tahap 1: Irisan jam
+
     public function test_reservasi_pending_memblokir_slot_yang_beririsan(): void
     {
         $this->assertTrue($this->bentrok('08:00', '10:00'));
@@ -63,40 +64,30 @@ class ReservasiTest extends TestCase
 
     public function test_jam_di_dalam_dan_melingkupi_reservasi_tetap_bentrok(): void
     {
-        // Jam berada di dalam reservasi yang sudah ada.
         $this->assertTrue($this->bentrok('09:30', '10:30'));
-
-        // Jam baru melingkupi seluruh reservasi yang sudah ada.
         $this->assertTrue($this->bentrok('08:00', '12:00'));
     }
 
-    // TAHAP 2: Batas jam
+    // Tahap 2: Batas jam
+
     public function test_batas_jam_yang_bersinggungan_tidak_dianggap_bentrok(): void
     {
-        // Reservasi berakhir tepat saat reservasi lama dimulai.
         $this->assertFalse($this->bentrok('07:00', '09:00'));
-
-        // Reservasi dimulai tepat saat reservasi lama berakhir.
         $this->assertFalse($this->bentrok('11:00', '13:00'));
-
-        // Reservasi mulai satu menit sebelum reservasi lama berakhir.
         $this->assertTrue($this->bentrok('10:59', '12:00'));
     }
 
-    // TAHAP 3: Status reservasi
+    // Tahap 3: Status reservasi
+
     public function test_status_reservasi_menentukan_pemblokiran_jadwal(): void
     {
-        // Status pending.
         $pending = $this->booking->fresh();
 
         $this->assertTrue($pending->isPending());
         $this->assertFalse($pending->isApproved());
         $this->assertTrue($this->bentrok('09:00', '11:00'));
 
-        // Ubah status menjadi approved.
-        $this->booking->update([
-            'status' => 'approved',
-        ]);
+        $this->booking->update(['status' => 'approved']);
 
         $approved = $this->booking->fresh();
 
@@ -104,10 +95,7 @@ class ReservasiTest extends TestCase
         $this->assertTrue($approved->isApproved());
         $this->assertTrue($this->bentrok('09:00', '11:00'));
 
-        // Ubah status menjadi rejected.
-        $this->booking->update([
-            'status' => 'rejected',
-        ]);
+        $this->booking->update(['status' => 'rejected']);
 
         $rejected = $this->booking->fresh();
 
@@ -116,10 +104,10 @@ class ReservasiTest extends TestCase
         $this->assertFalse($this->bentrok('09:00', '11:00'));
     }
 
-    // TAHAP 4: Ruangan dan tanggal
+    // Tahap 4: Lab dan tanggal
+
     public function test_bentrok_hanya_berlaku_pada_lab_dan_tanggal_yang_sama(): void
     {
-        // Buat lab kedua.
         $labKedua = Lab::create([
             'kode_lab' => 'J.2.2',
             'nama_lab' => 'Lab J.2.2',
@@ -127,7 +115,6 @@ class ReservasiTest extends TestCase
             'spesifikasi' => 'Linux',
         ]);
 
-        // Jam sama, tetapi lab berbeda: tidak bentrok.
         $this->assertFalse(
             Reservasi::overlapping(
                 $labKedua->id,
@@ -137,7 +124,6 @@ class ReservasiTest extends TestCase
             )->exists()
         );
 
-        // Lab sama, tetapi tanggal berbeda: tidak bentrok.
         $this->assertFalse(
             Reservasi::overlapping(
                 $this->booking->lab_id,
@@ -147,7 +133,6 @@ class ReservasiTest extends TestCase
             )->exists()
         );
 
-        // Lab dan tanggal sama: tetap bentrok.
         $this->assertTrue(
             Reservasi::overlapping(
                 $this->booking->lab_id,
@@ -158,40 +143,63 @@ class ReservasiTest extends TestCase
         );
     }
 
-    // TAHAP 5: Edit pengajuan
+    // Tahap 5: Edit pengajuan
+
     public function test_edit_pengajuan_mengabaikan_booking_sendiri_tetapi_tetap_mendeteksi_booking_lain(): void
     {
-        // Booking tidak boleh bentrok dengan dirinya sendiri.
         $this->assertFalse(
-            $this->bentrok(
-                '09:00',
-                '11:00',
-                $this->booking->id
-            )
+            $this->bentrok('09:00', '11:00', $this->booking->id)
         );
 
-        // Buat booking kedua dari booking pertama.
         $bookingKedua = $this->booking->replicate();
-
         $bookingKedua->kode_tiket = 'LS-2026-0102';
         $bookingKedua->jam_mulai = '11:00';
         $bookingKedua->jam_selesai = '13:00';
-
         $bookingKedua->save();
 
-        // Edit booking pertama menjadi 10:00–12:00.
         $this->booking->update([
             'jam_mulai' => '10:00',
             'jam_selesai' => '12:00',
         ]);
 
-        // Booking kedua tetap harus terdeteksi sebagai bentrok.
         $this->assertTrue(
-            $this->bentrok(
-                '10:00',
-                '12:00',
-                $this->booking->id
-            )
+            $this->bentrok('10:00', '12:00', $this->booking->id)
         );
     }
+
+    // Tahap 6: Durasi peminjaman
+
+    public function test_estimasi_jam_menghasilkan_label_durasi_yang_benar(): void
+    {
+        $reservasi30Menit = new Reservasi([
+            'jam_mulai' => '09:00',
+            'jam_selesai' => '09:30',
+        ]);
+
+        $this->assertSame(
+            '30 menit',
+            $reservasi30Menit->estimasiJam()
+        );
+
+        $reservasi2Jam = new Reservasi([
+            'jam_mulai' => '09:00',
+            'jam_selesai' => '11:00',
+        ]);
+
+        $this->assertSame(
+            '2 jam',
+            $reservasi2Jam->estimasiJam()
+        );
+
+        $reservasi2Jam30Menit = new Reservasi([
+            'jam_mulai' => '09:00',
+            'jam_selesai' => '11:30',
+        ]);
+
+        $this->assertSame(
+            '2 jam 30 menit',
+            $reservasi2Jam30Menit->estimasiJam()
+        );
+    }
+
 }

@@ -202,4 +202,24 @@ class ReservasiTest extends TestCase
         );
     }
 
+    // Tahap 7: Kode tiket
+
+    public function test_generate_kode_tiket_menggunakan_tahun_jakarta(): void
+    {
+        $this->travelTo(
+            \Carbon\Carbon::parse('2026-12-31 17:30:00', 'UTC')
+        );
+
+        try {
+            $kodeTiket = Reservasi::generateKodeTiket();
+
+            $this->assertMatchesRegularExpression(
+                '/^LS-2027-[0-9A-F]{4}$/',
+                $kodeTiket
+            );
+        } finally {
+            $this->travelBack();
+        }
+    }
+
 }

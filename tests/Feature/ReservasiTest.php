@@ -39,8 +39,11 @@ class ReservasiTest extends TestCase
         ]);
     }
 
-    private function bentrok(string $mulai, string $selesai, ?int $abaikan = null): bool
-    {
+    private function bentrok(
+        string $mulai,
+        string $selesai,
+        ?int $abaikan = null
+    ): bool {
         return Reservasi::overlapping(
             $this->booking->lab_id,
             '2026-12-17',
@@ -50,6 +53,7 @@ class ReservasiTest extends TestCase
         )->exists();
     }
 
+    // TAHAP 1: Irisan jam
     public function test_reservasi_pending_memblokir_slot_yang_beririsan(): void
     {
         $this->assertTrue($this->bentrok('08:00', '10:00'));
@@ -64,5 +68,18 @@ class ReservasiTest extends TestCase
 
         // Jam baru melingkupi seluruh reservasi yang sudah ada.
         $this->assertTrue($this->bentrok('08:00', '12:00'));
+    }
+
+    // TAHAP 2: Batas jam
+    public function test_batas_jam_yang_bersinggungan_tidak_dianggap_bentrok(): void
+    {
+        // Reservasi berakhir tepat saat reservasi lama dimulai.
+        $this->assertFalse($this->bentrok('07:00', '09:00'));
+
+        // Reservasi dimulai tepat saat reservasi lama berakhir.
+        $this->assertFalse($this->bentrok('11:00', '13:00'));
+
+        // Reservasi mulai satu menit sebelum reservasi lama berakhir.
+        $this->assertTrue($this->bentrok('10:59', '12:00'));
     }
 }

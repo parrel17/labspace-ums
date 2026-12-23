@@ -82,4 +82,37 @@ class ReservasiTest extends TestCase
         // Reservasi mulai satu menit sebelum reservasi lama berakhir.
         $this->assertTrue($this->bentrok('10:59', '12:00'));
     }
+
+    // TAHAP 3: Status reservasi
+    public function test_status_reservasi_menentukan_pemblokiran_jadwal(): void
+    {
+        // Status pending.
+        $pending = $this->booking->fresh();
+
+        $this->assertTrue($pending->isPending());
+        $this->assertFalse($pending->isApproved());
+        $this->assertTrue($this->bentrok('09:00', '11:00'));
+
+        // Ubah status menjadi approved.
+        $this->booking->update([
+            'status' => 'approved',
+        ]);
+
+        $approved = $this->booking->fresh();
+
+        $this->assertFalse($approved->isPending());
+        $this->assertTrue($approved->isApproved());
+        $this->assertTrue($this->bentrok('09:00', '11:00'));
+
+        // Ubah status menjadi rejected.
+        $this->booking->update([
+            'status' => 'rejected',
+        ]);
+
+        $rejected = $this->booking->fresh();
+
+        $this->assertFalse($rejected->isPending());
+        $this->assertFalse($rejected->isApproved());
+        $this->assertFalse($this->bentrok('09:00', '11:00'));
+    }
 }

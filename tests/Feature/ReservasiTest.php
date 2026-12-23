@@ -1,0 +1,68 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Lab;
+use App\Models\Reservasi;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ReservasiTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private Reservasi $booking;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $lab = Lab::create([
+            'kode_lab' => 'J.2.1',
+            'nama_lab' => 'Lab J.2.1',
+            'kapasitas_pc' => 40,
+            'spesifikasi' => 'Linux',
+        ]);
+
+        $this->booking = Reservasi::create([
+            'user_id' => User::factory()->create()->id,
+            'lab_id' => $lab->id,
+            'kode_tiket' => 'LS-2026-0101',
+            'tanggal' => '2026-12-17',
+            'jam_mulai' => '09:00',
+            'jam_selesai' => '11:00',
+            'peserta' => 1,
+            'keperluan' => 'Praktikum web',
+            'anggota' => '[]',
+            'status' => 'pending',
+        ]);
+    }
+
+    private function bentrok(string $mulai, string $selesai, ?int $abaikan = null): bool
+    {
+        return Reservasi::overlapping(
+            $this->booking->lab_id,
+            '2026-12-17',
+            $mulai,
+            $selesai,
+            $abaikan
+        )->exists();
+    }
+
+    public function test_reservasi_pending_memblokir_slot_yang_beririsan(): void
+    {
+        $this->assertTrue($this->bentrok('08:00', '10:00'));
+        $this->assertTrue($this->bentrok('10:00', '12:00'));
+        $this->assertFalse($this->bentrok('13:00', '15:00'));
+    }
+
+    public function test_jam_di_dalam_dan_melingkupi_reservasi_tetap_bentrok(): void
+    {
+        // Jam berada di dalam reservasi yang sudah ada.
+        $this->assertTrue($this->bentrok('09:30', '10:30'));
+
+        // Jam baru melingkupi seluruh reservasi yang sudah ada.
+        $this->assertTrue($this->bentrok('08:00', '12:00'));
+    }
+}

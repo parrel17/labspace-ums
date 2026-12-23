@@ -115,4 +115,46 @@ class ReservasiTest extends TestCase
         $this->assertFalse($rejected->isApproved());
         $this->assertFalse($this->bentrok('09:00', '11:00'));
     }
+
+    // TAHAP 4: Ruangan dan tanggal
+    public function test_bentrok_hanya_berlaku_pada_lab_dan_tanggal_yang_sama(): void
+    {
+        // Buat lab kedua.
+        $labKedua = Lab::create([
+            'kode_lab' => 'J.2.2',
+            'nama_lab' => 'Lab J.2.2',
+            'kapasitas_pc' => 40,
+            'spesifikasi' => 'Linux',
+        ]);
+
+        // Jam sama, tetapi lab berbeda: tidak bentrok.
+        $this->assertFalse(
+            Reservasi::overlapping(
+                $labKedua->id,
+                '2026-12-17',
+                '09:00',
+                '11:00'
+            )->exists()
+        );
+
+        // Lab sama, tetapi tanggal berbeda: tidak bentrok.
+        $this->assertFalse(
+            Reservasi::overlapping(
+                $this->booking->lab_id,
+                '2026-12-18',
+                '09:00',
+                '11:00'
+            )->exists()
+        );
+
+        // Lab dan tanggal sama: tetap bentrok.
+        $this->assertTrue(
+            Reservasi::overlapping(
+                $this->booking->lab_id,
+                '2026-12-17',
+                '09:00',
+                '11:00'
+            )->exists()
+        );
+    }
 }

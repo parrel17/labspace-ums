@@ -157,4 +157,41 @@ class ReservasiTest extends TestCase
             )->exists()
         );
     }
+
+    // TAHAP 5: Edit pengajuan
+    public function test_edit_pengajuan_mengabaikan_booking_sendiri_tetapi_tetap_mendeteksi_booking_lain(): void
+    {
+        // Booking tidak boleh bentrok dengan dirinya sendiri.
+        $this->assertFalse(
+            $this->bentrok(
+                '09:00',
+                '11:00',
+                $this->booking->id
+            )
+        );
+
+        // Buat booking kedua dari booking pertama.
+        $bookingKedua = $this->booking->replicate();
+
+        $bookingKedua->kode_tiket = 'LS-2026-0102';
+        $bookingKedua->jam_mulai = '11:00';
+        $bookingKedua->jam_selesai = '13:00';
+
+        $bookingKedua->save();
+
+        // Edit booking pertama menjadi 10:00–12:00.
+        $this->booking->update([
+            'jam_mulai' => '10:00',
+            'jam_selesai' => '12:00',
+        ]);
+
+        // Booking kedua tetap harus terdeteksi sebagai bentrok.
+        $this->assertTrue(
+            $this->bentrok(
+                '10:00',
+                '12:00',
+                $this->booking->id
+            )
+        );
+    }
 }

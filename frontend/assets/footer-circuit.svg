@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" fill="none" stroke="white" stroke-width="1.6">
+  <defs>
+    <circle id="via" r="4"/>
+    <g id="bank">
+      <path d="M-8 94H138L214 170H314L405 79H579L650 8
+               M-8 110H132L208 186H320L411 95H535
+               M-8 126H126L202 202H326L417 111H478
+               M-8 142H120L196 218H332L405 145H551L598 98H687
+               M-8 245H93L135 203
+               M-8 261H99L130 230H180L220 270H320L419 171H560
+               M-8 277H105L136 246H174L214 286H326L425 187H566L611 142
+               M-8 293H111L142 262H168L208 302H332L378 256H476L515 217H626
+               M-8 372H90L143 319H339L386 272H483L522 233H585
+               M-8 388H96L149 335H345L392 288H501
+               M-8 404H102L155 351H351L398 304H507L565 362H676
+               M134 483V412L178 368H358L405 321H500L558 379H642
+               M150 483V419L185 384H365L410 339H458
+               M374 483V416L430 360H492L544 412H698"/>
+      <use href="#via" x="535" y="95"/><use href="#via" x="478" y="111"/>
+      <use href="#via" x="687" y="98"/><use href="#via" x="135" y="203"/>
+      <use href="#via" x="560" y="171"/><use href="#via" x="611" y="142"/>
+      <use href="#via" x="626" y="217"/><use href="#via" x="585" y="233"/>
+      <use href="#via" x="501" y="288"/><use href="#via" x="676" y="362"/>
+      <use href="#via" x="642" y="379"/><use href="#via" x="458" y="339"/>
+      <use href="#via" x="698" y="412"/>
+      <path stroke-width="4" stroke-linecap="round" stroke-dasharray="1 14" d="M24 175H104M24 190H104M24 205H104M24 220H104M222 404H335M222 419H335M222 434H335"/>
+    </g>
+  </defs>
+  <use href="#bank"/>
+  <use href="#bank" transform="translate(1440 480) rotate(180)"/>
+  <path d="M492 0L554 62H632L700 130V258L627 331H551
+           M715 0V264L638 341H584
+           M725 480V216L802 139H856
+           M948 480L886 418H808L740 350V222L813 149H889"/>
+</svg>

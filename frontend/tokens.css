@@ -1,0 +1,283 @@
+/* ==========================================================================
+   LabSpace TI UMS v70 — Warm Stone Editorial
+   Three-Layer Design Token Architecture (Primitive -> Semantic -> Component)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS (Raw Values)
+     ------------------------------------------------------------------------ */
+
+  /* Neutrals: Limestone and ink */
+  --p-white: #ffffff;
+  --p-ivory: #fffdf9;
+  --p-slate-50: #f6f3ed;
+  --p-slate-100: #eeeae2;
+  --p-slate-150: #e7e2d9;
+  --p-slate-200: #dad4c9;
+  --p-slate-300: #c4bcaf;
+  --p-slate-400: #9a9184;
+  --p-slate-500: #8e867b;
+  --p-slate-600: #645e55;
+  --p-slate-700: #433f38;
+  --p-slate-800: #302d28;
+  --p-slate-850: #342f2b;
+  --p-slate-900: #24221f;
+  --p-slate-950: #191815;
+  --p-ink-950: #26231f;
+  --p-ink-50: #f5f0e7;
+  --p-ink-300: #c2baaf;
+
+  /* Brand · burnished copper */
+  --p-copper-50: #ede5da;
+  --p-copper-100: #e1d2be;
+  --p-copper-200: #f4d5ae;
+  --p-copper-400: #dfb98c;
+  --p-copper-500: #bb8758;
+  --p-copper-600: #99643f;
+  --p-copper-700: #814927;
+  --p-copper-800: #67391e;
+  --p-copper-900: #413328;
+
+  /* Semantic Status Primitives */
+  --p-green-50: #e9f1e9;
+  --p-green-200: #aac7b5;
+  --p-green-300: #a4d6ba;
+  --p-green-600: #37634d;
+  --p-green-800: #28553f;
+  --p-green-900: #365548;
+  --p-green-950: #1d3329;
+
+  --p-red-50: #f9ece6;
+  --p-red-200: #e5baab;
+  --p-red-300: #f2ad94;
+  --p-red-600: #9c402e;
+  --p-red-700: #862f21;
+  --p-red-800: #843725;
+  --p-red-900: #653e32;
+  --p-red-950: #3b2520;
+
+  --p-amber-50: #faf0db;
+  --p-amber-200: #dbbf8a;
+  --p-amber-300: #f0c784;
+  --p-amber-600: #a66c21;
+  --p-amber-800: #80500c;
+  --p-amber-900: #725023;
+  --p-amber-950: #382e1f;
+
+  /* Typography Primitives */
+  --p-font-display: "Newsreader", Georgia, serif;
+  --p-font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --p-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radius Scale (Deliberate hierarchy, R-11) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Motion Curves & Durations */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 90ms;
+  --dur-out: 130ms;
+  --dur-in: 180ms;
+  --dur-panel: 220ms;
+  --dur-slide: 260ms;
+  --dur-image: 520ms;
+
+  /* Layout Dimensions */
+  --header-height: 68px;
+  --sidebar-width: 252px;
+  --sidebar-collapsed-width: 72px;
+  --container-max: 1240px;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS — LIGHT MODE (Default)
+     ------------------------------------------------------------------------ */
+  --bg: var(--p-slate-50);
+  --surface: var(--p-ivory);
+  --surface-subtle: var(--p-slate-100);
+  --surface-elevated: var(--p-ivory);
+  --surface-glass: rgba(246, 243, 237, 0.92);
+  --surface-glass-card: rgba(255, 253, 249, 0.90);
+
+  --ink: var(--p-ink-950);
+  --ink-muted: var(--p-slate-600);
+  --ink-inverse: var(--p-white);
+
+  --border: var(--p-slate-200);
+  --border-strong: var(--p-slate-300);
+  --border-control: var(--p-slate-400);
+
+  --accent: var(--p-copper-700);
+  --accent-hover: var(--p-copper-800);
+  --accent-text: var(--p-copper-700);
+  --accent-soft: var(--p-copper-50);
+  --accent-soft-border: var(--p-copper-100);
+  --accent-soft-ink: #693f27;
+  --accent-ink: var(--p-white);
+  --focus-ring: var(--p-copper-700);
+
+  --danger: var(--p-red-600);
+  --danger-hover: var(--p-red-700);
+  --danger-ink: var(--p-white);
+
+  /* Status Semantics (Light) */
+  --open-bg: var(--p-green-50);
+  --open-border: var(--p-green-200);
+  --open-ink: var(--p-green-800);
+  --open-bar: var(--p-green-600);
+
+  --busy-bg: var(--p-red-50);
+  --busy-border: var(--p-red-200);
+  --busy-ink: var(--p-red-800);
+  --busy-bar: var(--p-red-600);
+
+  --reserved-bg: #edf0f5;
+  --reserved-border: #bac8d7;
+  --reserved-ink: #3d526d;
+  --reserved-bar: #516786;
+
+  --pending-bg: var(--p-amber-50);
+  --pending-border: var(--p-amber-200);
+  --pending-ink: var(--p-amber-800);
+  --pending-bar: var(--p-amber-600);
+
+  /* Elevation Shadows (Selective, R-12) */
+  --shadow-xs: 0 1px 2px rgba(49, 37, 25, 0.05);
+  --shadow-sm: 0 2px 6px -1px rgba(49, 37, 25, 0.06), 0 1px 2px rgba(49, 37, 25, 0.04);
+  --shadow-md: 0 12px 32px -8px rgba(49, 37, 25, 0.12), 0 4px 12px -4px rgba(49, 37, 25, 0.06);
+  --shadow-lg: 0 24px 56px -16px rgba(49, 37, 25, 0.18), 0 8px 20px -8px rgba(49, 37, 25, 0.08);
+  --shadow-accent: 0 4px 12px -3px rgba(58, 40, 22, 0.25);
+  --shadow-accent-hover: 0 6px 15px -4px rgba(58, 40, 22, 0.32);
+
+  /* Legacy alias parity for any inline JS refs */
+  --font-display: var(--p-font-display);
+  --font-sans: var(--p-font-sans);
+  --font-mono: var(--p-font-mono);
+  --navy: var(--ink);
+  --navy-soft: var(--surface-subtle);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --btn-radius: var(--radius-sm);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-hover: var(--accent-hover);
+  --btn-primary-ink: var(--accent-ink);
+  --btn-secondary-bg: var(--surface);
+  --btn-secondary-hover: var(--surface-subtle);
+  --btn-secondary-border: var(--border-control);
+  --btn-secondary-ink: var(--ink);
+
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-radius: var(--radius-md);
+
+  --input-bg: var(--surface);
+  --input-border: var(--border-control);
+  --input-focus-ring: rgba(130, 83, 46, 0.18);
+  --input-radius: var(--radius-sm);
+
+  --slide-pill-bg: var(--surface);
+  --slide-pill-shadow: 0 1px 3px rgba(49, 37, 25, 0.10), 0 0 0 1px rgba(49, 37, 25, 0.04);
+
+  --hero-ambient: radial-gradient(640px circle at 78% 28%, rgba(130, 83, 46, 0.09), transparent 68%);
+  --desk-panel-bg: #292521;
+  --desk-panel-surface: #36312b;
+  --desk-panel-border: #565046;
+  --desk-panel-ink: #faf4eb;
+  --desk-panel-muted: #d6cdc0;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   SEMANTIC & COMPONENT OVERRIDES — DARK MODE
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg: var(--p-slate-950);
+  --surface: var(--p-slate-900);
+  --surface-subtle: var(--p-slate-800);
+  --surface-elevated: var(--p-slate-850);
+  --surface-glass: rgba(25, 24, 21, 0.82);
+  --surface-glass-card: rgba(36, 34, 31, 0.88);
+
+  --ink: var(--p-ink-50);
+  --ink-muted: var(--p-ink-300);
+  --ink-inverse: var(--p-slate-950);
+
+  --border: var(--p-slate-700);
+  --border-strong: #5c564d;
+  --border-control: var(--p-slate-500);
+
+  --accent: var(--p-copper-400);
+  --accent-hover: #efd0a8;
+  --accent-text: var(--p-copper-400);
+  --accent-soft: var(--p-copper-900);
+  --accent-soft-border: #6f523b;
+  --accent-soft-ink: var(--p-copper-200);
+  --accent-ink: var(--p-slate-950);
+  --focus-ring: var(--p-copper-400);
+
+  /* Status Semantics (Dark) */
+  --open-bg: var(--p-green-950);
+  --open-border: var(--p-green-900);
+  --open-ink: var(--p-green-300);
+  --open-bar: #22c55e;
+
+  --busy-bg: var(--p-red-950);
+  --busy-border: var(--p-red-900);
+  --busy-ink: var(--p-red-300);
+  --busy-bar: #ef4444;
+
+  --reserved-bg: #252f3d;
+  --reserved-border: #405573;
+  --reserved-ink: #b8cfee;
+  --reserved-bar: #a4bbda;
+
+  --pending-bg: var(--p-amber-950);
+  --pending-border: var(--p-amber-900);
+  --pending-ink: var(--p-amber-300);
+  --pending-bar: #f59e0b;
+
+  /* Elevation Shadows (Dark) */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 14px 36px -8px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.72);
+  --shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+  --shadow-accent-hover: 0 2px 6px rgba(0, 0, 0, 0.52), 0 12px 28px -6px rgba(0, 0, 0, 0.55);
+
+  /* Component Overrides (Dark) */
+  --input-bg: #201e1b;
+  --input-focus-ring: rgba(228, 186, 143, 0.24);
+  --slide-pill-bg: #51483f;
+  --slide-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(205, 230, 204, 0.12);
+
+  --hero-ambient: radial-gradient(680px circle at 78% 26%, rgba(0, 0, 0, 0.16), transparent 66%);
+  --desk-panel-bg: #151412;
+  --desk-panel-surface: #25221d;
+  --desk-panel-border: #51493f;
+  --desk-panel-ink: #faf4eb;
+  --desk-panel-muted: #cfc6ba;
+
+  color-scheme: dark;
+}

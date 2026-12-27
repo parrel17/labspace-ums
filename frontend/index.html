@@ -1,8 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-time computer laboratory availability, anti-clash scheduling, and QR e-ticket permit system for Building J FKI UMS (Rooms J.2.1 - J.2.4).">
+  <meta name="theme-color" content="#f6f3ed">
   <title>LabSpace TI UMS - Lab Availability &amp; Reservation System</title>
   <script>
     (function () {
@@ -21,17 +23,17 @@
       window.setTimeout(function () { root.classList.remove('ls-booting'); }, 900);
     })();
   </script>
-  <link rel="icon" type="image/png" href="assets/logo-ls.png?v=66">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="icon" type="image/png" href="assets/logo-ls.png?v=70">
+  <link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=79">
+  <link rel="stylesheet" href="styles.css?v=86">
+  <link rel="stylesheet" href="stone.css?v=87">
   <script src="qrcode.min.js" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
-  <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script src="vendor/lenis.min.js" defer></script>
-  <script src="vendor/motion.js" defer></script>
-  <script src="app.js?v=66" defer></script>
+  <script src="motion-engine.js?v=84" defer></script>
+  <script src="app.js?v=86" defer></script>
+  <script src="lab-scene.js?v=87" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip_content">Skip to main content</a>
@@ -43,12 +45,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
-          <span class="mobile-menu-label" data-i18n="menu_label">Menu</span>
+          <span data-i18n="menu_label">Menu</span>
         </button>
 
         <a href="./" class="brand" data-nav="landing" title="LabSpace Home">
           <span class="brand-mark" aria-hidden="true">
-            <img src="assets/logo-ls.png?v=66" alt="" width="34" height="34" class="brand-logo-img">
+            <img src="assets/logo-ls.png?v=68" alt="" width="34" height="34" class="brand-logo-img">
           </span>
           <span class="brand-text">
             <span class="brand-name">LabSpace TI</span>
@@ -94,6 +96,77 @@
           <button type="button" class="lang-btn" data-lang="id">ID</button>
         </div>
 
+        <div class="header-support">
+          <button type="button" class="icon-btn" id="btn-support-fab" title="Support" aria-expanded="false" aria-haspopup="dialog" aria-controls="support-widget">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span class="sr-only" data-i18n="nav_support">Support</span>
+            <span class="notif-badge" id="support-fab-badge" hidden>0</span>
+          </button>
+          <div id="support-widget" class="support-widget" role="dialog" aria-label="LabSpace Support Widget" hidden data-lenis-prevent>
+            <div class="support-widget-head">
+              <div class="support-widget-brand">
+                <span class="support-bot-avatar" aria-hidden="true">
+                  <img src="assets/logo-ls.png?v=68" alt="" width="22" height="22" class="support-bot-logo">
+                  <span class="support-online-dot"></span>
+                </span>
+                <div class="support-widget-titles">
+                  <div class="support-widget-title-row">
+                    <strong id="support-widget-title" data-i18n="ai_head_title">LabSpace AI</strong>
+                    <span class="support-ai-badge" id="support-widget-badge">AI</span>
+                  </div>
+                  <span class="support-widget-sub" id="support-widget-sub" data-i18n="cs_online_badge">Online · Building J FKI</span>
+                </div>
+              </div>
+              <div class="support-widget-head-actions">
+                <button type="button" class="support-head-icon-btn" id="btn-ai-clear" title="Clear chat" aria-label="Clear chat">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                </button>
+                <button type="button" class="support-head-icon-btn" id="btn-close-support" aria-label="Close support widget"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+              </div>
+            </div>
+
+            <div class="support-mode-bar support-widget-tabs" role="tablist" aria-label="Support channel">
+              <button type="button" class="support-mode-btn is-active" role="tab" aria-selected="true" data-support-mode="ai" id="btn-support-mode-ai">
+                <span data-i18n="support_tab_ai">Asisten AI</span>
+              </button>
+              <button type="button" class="support-mode-btn" role="tab" aria-selected="false" data-support-mode="cs" id="btn-support-mode-cs">
+                <span data-i18n="support_tab_cs">Chat CS / Lab Staff</span>
+                <span class="nav-count" id="support-cs-count">0</span>
+              </button>
+            </div>
+
+            <div id="support-panel-ai" class="support-panel is-active">
+              <div class="support-prompt-chips" id="ai-quick-prompts"></div>
+              <div id="ai-chat-stream" class="support-chat-stream support-widget-stream" data-lenis-prevent></div>
+              <form id="form-ai-chat" class="support-widget-composer">
+                <label for="ai-chat-input" class="sr-only">Tanya Asisten AI</label>
+                <input type="text" id="ai-chat-input" class="input" data-i18n-placeholder="ph_ai_input" placeholder="Tanya lab yang kosong hari ini, spek PC, atau E-Tiket..." autocomplete="off" required>
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_send">Kirim</button>
+              </form>
+            </div>
+
+            <div id="support-panel-cs" class="support-panel">
+              <div id="cs-chat-stream" class="support-chat-stream support-widget-stream" data-lenis-prevent></div>
+              <form id="form-cs-chat" class="support-widget-cs-form">
+                <div class="support-cs-meta">
+                  <select id="cs-topic-select" class="select input-compact" aria-label="Support topic">
+                    <option value="schedule" data-i18n="cs_topic_schedule">Schedule &amp; Clash</option>
+                    <option value="ticket" data-i18n="cs_topic_ticket">E-Ticket &amp; Key Pickup</option>
+                    <option value="account" data-i18n="cs_topic_account">Account / NIM Issue</option>
+                    <option value="facility" data-i18n="cs_topic_facility">Lab PC &amp; Software</option>
+                  </select>
+                  <span class="field-hint" id="cs-sender-hint"></span>
+                </div>
+                <div class="support-widget-composer">
+                  <label for="cs-chat-input" class="sr-only">Message to lab support</label>
+                  <input type="text" id="cs-chat-input" class="input" data-i18n-placeholder="ph_cs_input" placeholder="Describe your issue to Lab Technician CS..." autocomplete="off" required>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-cs-send" data-i18n="btn_send_cs">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
         <button type="button" class="icon-btn cf-theme-icon-btn" id="btn-theme-toggle" aria-label="Switch theme" aria-pressed="false">
           <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
@@ -124,6 +197,7 @@
             <div id="notif-list" class="notif-list"></div>
           </div>
         </div>
+
       </div>
     </div>
   </header>
@@ -238,10 +312,7 @@
     <section id="view-landing" class="view-panel is-active" aria-label="LabSpace Overview">
       <div class="landing-hero">
         <div class="hero-content">
-          <div class="hero-kicker-row">
-            <span class="hero-kicker" data-i18n="hero_kicker">Informatics Engineering · Building J FKI UMS</span>
-            <span class="wib-clock-pill" id="landing-wib-clock">--:-- WIB</span>
-          </div>
+          <p class="hero-edition" data-i18n="hero_edition">Informatics Engineering · Building J FKI UMS</p>
           <h1 class="hero-title word-reveal" id="hero-title" data-i18n-words="hero_title">
             Real-time computer lab scheduling and booking for Building J.
           </h1>
@@ -263,21 +334,54 @@
             </div>
             <div class="hero-live-item">
               <span class="hero-live-label" data-i18n="stat_hours">Operating Hours</span>
-              <strong>07:00 - 21:00 WIB</strong>
+              <strong>07:00–21:00 WIB</strong>
             </div>
           </div>
         </div>
 
+          <div class="lab-model">
+            <canvas id="lab-scene" aria-hidden="true"></canvas>
+            <button type="button" id="lab-expand" aria-haspopup="dialog" aria-controls="lab-tour" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+              <span data-i18n="lab_expand">View Lab Schedule</span>
+            </button>
+          </div>
         <div class="hero-preview-card" aria-label="Live snapshot of Building J rooms">
           <div class="hero-preview-head">
-            <span class="mono" data-i18n="hero_snapshot_label">LIVE SNAPSHOT · BUILDING J</span>
-            <button type="button" class="btn-ghost-pill" data-nav="monitoring" data-i18n="hero_open_board">Open Full Board &rarr;</button>
+            <h2 data-i18n="hero_snapshot_label">Live Snapshot · Building J</h2>
+            <span id="landing-wib-clock" class="mono">--:-- WIB</span>
           </div>
           <div id="hero-snapshot-list" class="hero-snapshot-list"></div>
+          <div class="hero-preview-foot">
+            <button type="button" class="btn-ghost-pill" data-nav="monitoring" data-i18n="hero_open_board">Open Full Board &rarr;</button>
+          </div>
         </div>
       </div>
 
-      <!-- PINNED WORKFLOW SECTION (GSAP + ScrollTrigger) -->
+      <!-- PINNED WORKFLOW SECTION -->
+      <dialog id="lab-tour" aria-labelledby="tour-heading" aria-describedby="tour-help">
+        <div class="tour-header">
+          <h2 id="tour-heading" data-i18n="lab_tour">Building J labs</h2>
+          <form method="dialog">
+            <button type="submit" class="icon-btn" autofocus>
+              <span class="sr-only" data-i18n="tour_close">Close</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
+          </form>
+        </div>
+        <div id="tour-stage"></div>
+        <div class="tour-options">
+          <button type="button" id="tour-all" class="chip-btn" data-i18n="tour_all">All labs</button>
+          <div id="tour-rooms"></div>
+        </div>
+        <div class="tour-detail">
+          <div aria-live="polite">
+            <strong id="tour-room"></strong>
+            <p id="tour-help"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="tour-schedule" data-i18n="hero_cta_explore">Explore Lab Schedule</button>
+        </div>
+      </dialog>
       <section class="pinned-section" id="landing-pinned-section" aria-labelledby="pinned-title">
         <div class="pinned-grid" id="landing-pinned-wrap">
           <div class="pinned-left">
@@ -330,7 +434,7 @@
         </div>
       </section>
 
-      <!-- KEY CAPABILITIES BENTO -->
+      <!-- KEY CAPABILITIES (ASYMMETRIC SHOWCASE) -->
       <section class="landing-features-section" aria-labelledby="features-title">
         <div class="section-head-row">
           <div>
@@ -342,19 +446,27 @@
           <button type="button" class="btn btn-secondary" data-nav="finder" data-i18n="features_cta">Try Smart Slot Finder</button>
         </div>
         <div class="landing-features-grid">
+          <article class="landing-feature-card is-flagship">
+            <div class="feature-lead-body">
+              <div class="feature-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <h3 data-i18n="feat2_title">Anti-Clash Engine</h3>
+              <p data-i18n="feat2_desc">Every submission checks routine weekly practicums, maintenance locks, room capacity, and existing reservations automatically.</p>
+            </div>
+            <div class="clash-pipeline" aria-label="Four-stage conflict validation checks">
+              <div class="clash-node"><span class="clash-node-num">01</span><span>Routine Practicum Check</span></div>
+              <div class="clash-node"><span class="clash-node-num">02</span><span>Maintenance Lock Check</span></div>
+              <div class="clash-node"><span class="clash-node-num">03</span><span>Workstation Capacity Check</span></div>
+              <div class="clash-node"><span class="clash-node-num">04</span><span>Active Booking Overlap Check</span></div>
+            </div>
+          </article>
           <article class="landing-feature-card">
             <div class="feature-icon-box" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </div>
             <h3 data-i18n="feat1_title">Smart Slot Finder</h3>
             <p data-i18n="feat1_desc">Filter open 1 to 3-hour blocks by target date, minimum PC count, and required lab software such as Docker, Python, or Figma.</p>
-          </article>
-          <article class="landing-feature-card">
-            <div class="feature-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            </div>
-            <h3 data-i18n="feat2_title">Anti-Clash Engine</h3>
-            <p data-i18n="feat2_desc">Every submission checks routine weekly practicums, maintenance locks, room capacity, and existing reservations automatically.</p>
           </article>
           <article class="landing-feature-card">
             <div class="feature-icon-box" aria-hidden="true">
@@ -392,7 +504,7 @@
         <div class="landing-rules-grid">
           <article class="landing-info-card">
             <span class="section-eyebrow" data-i18n="rules_eyebrow">KEY PICKUP &amp; GUIDELINES</span>
-            <h2 class="landing-info-title" id="rules-title" data-i18n="rules_title">Building J Laboratory Usage Rules</h2>
+            <h2 class="landing-info-title word-reveal" id="rules-title" data-i18n-words="rules_title">Building J Laboratory Usage Rules</h2>
             <ul class="landing-rules-list">
               <li>
                 <span class="rule-index mono">01</span>
@@ -469,24 +581,23 @@
         </div>
       </section>
 
-      <!-- FAQ ACCORDION -->
+      <!-- FAQ SPLIT -->
       <section class="landing-faq-section" aria-labelledby="faq-title">
-        <div class="section-head-row">
-          <div>
+        <div class="faq-split-layout">
+          <div class="faq-sticky-head">
             <span class="section-eyebrow" data-i18n="faq_eyebrow">FREQUENTLY ASKED</span>
             <h2 class="section-title word-reveal" id="faq-title" data-i18n-words="faq_title">
               Common questions about lab booking and permits.
             </h2>
           </div>
-        </div>
-        <div class="landing-faq-list">
+          <div class="landing-faq-list">
           <details class="faq-item is-expanded" open>
             <summary>
               <span data-i18n="faq1_q">How long does Lab Technician approval take after submitting?</span>
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="faq-answer-wrap">
-              <p data-i18n="faq1_a">Requests submitted during service hours (Mon – Sat, 07:30 – 17:00 WIB) are typically reviewed within 15 to 45 minutes. Once approved, your QR E-Ticket and notification appear automatically.</p>
+              <p data-i18n="faq1_a">Requests submitted during service hours (Mon - Sat, 07:30 - 17:00 WIB) are typically reviewed within 15 to 45 minutes. Once approved, your QR E-Ticket and notification appear automatically.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -495,7 +606,7 @@
               <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="faq-answer-wrap">
-              <p data-i18n="faq2_a">Yes. Open My Bookings while your request is still Pending to edit the room, time slot, or participant count—or cancel anytime so the slot opens back up for other students.</p>
+              <p data-i18n="faq2_a">Yes. Open My Bookings while your request is still Pending to edit the room, time slot, or participant count, or cancel anytime so the slot opens back up for other students.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -516,22 +627,10 @@
               <p data-i18n="faq4_a">Labs under hardware upgrades, OS imaging, or exam setup are temporarily locked by Lab Staff. Use Smart Slot Finder to immediately locate another operational room with matching software.</p>
             </div>
           </details>
-        </div>
-      </section>
-
-      <!-- FINAL CTA SECTION -->
-      <section class="landing-cta-section">
-        <div class="landing-cta-card">
-          <h2 class="landing-cta-title word-reveal" id="landing-cta-title" data-i18n-words="cta_final_title">
-            Ready to book a lab session in Building J?
-          </h2>
-          <p data-i18n="cta_final_desc">Check live availability right now or sign in with your UMS student account to submit a request.</p>
-          <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary" data-nav="monitoring" data-i18n="hero_cta_explore">Explore Lab Schedule</button>
-            <button type="button" class="btn btn-secondary" id="btn-cta-login" data-i18n="hero_cta_auth">Sign In / Register</button>
           </div>
         </div>
       </section>
+
     </section>
 
     <!-- VIEW 1: MONITORING KETERSEDIAAN LAB -->
@@ -573,7 +672,7 @@
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <label for="lab-search" class="sr-only" data-i18n="search_lab_label">Search lab code or specs</label>
             <input type="text" id="lab-search" class="input search-input" data-i18n-placeholder="search_lab_ph" placeholder="Search code, RTX, Ubuntu, MikroTik...">
-            <button type="button" class="search-clear" id="btn-clear-search" aria-label="Clear search" hidden>✕</button>
+            <button type="button" class="search-clear" id="btn-clear-search" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
           </div>
 
           <div class="date-controls">
@@ -777,13 +876,29 @@
 
         <!-- Subpanel A: Antrean Verifikasi -->
         <div id="lpanel-verifikasi" class="laboran-subpanel is-active">
+          <div class="toolbar-card checkin-card">
+            <form id="form-ticket-checkin" class="checkin-form" novalidate>
+              <div class="checkin-head">
+                <div>
+                  <strong data-i18n="checkin_title">Desk Key Handover &amp; Ticket Check-In</strong>
+                  <p class="field-hint" data-i18n="checkin_desc">Enter or scan a student's E-Ticket code at Floor 2 Technician Desk to verify approval and issue the room key.</p>
+                </div>
+              </div>
+              <div class="checkin-controls">
+                <input type="text" id="ticket-checkin-input" class="input mono" data-i18n-placeholder="ph_checkin_code" placeholder="e.g., LS-2026-0181" autocomplete="off">
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_verify_ticket">Verify Ticket</button>
+              </div>
+            </form>
+            <div id="ticket-checkin-result" class="checkin-result" hidden></div>
+          </div>
+
           <div class="toolbar-card command-bar">
             <div class="command-top">
               <div class="search-wrap">
                 <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <label for="admin-verif-search" class="sr-only">Search applicant or ticket</label>
                 <input type="text" id="admin-verif-search" class="input search-input" data-i18n-placeholder="ph_search_verif" placeholder="Search applicant, student ID, ticket, or lab...">
-                <button type="button" class="search-clear" id="btn-clear-verif-search" aria-label="Clear search" hidden>✕</button>
+                <button type="button" class="search-clear" id="btn-clear-verif-search" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
               </div>
               <div class="filter-chips" role="group" aria-label="Filter verification status">
                 <button type="button" class="chip-btn is-active" data-verif-filter="all" data-i18n="status_all">All</button>
@@ -852,7 +967,7 @@
                 <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <label for="admin-jadwal-search" class="sr-only">Search course or instructor</label>
                 <input type="text" id="admin-jadwal-search" class="input search-input" data-i18n-placeholder="ph_search_jadwal" placeholder="Search course, class, or instructor...">
-                <button type="button" class="search-clear" id="btn-clear-jadwal-search" aria-label="Clear search" hidden>✕</button>
+                <button type="button" class="search-clear" id="btn-clear-jadwal-search" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
               </div>
               <div class="date-controls">
                 <select id="admin-jadwal-lab-filter" class="select input-compact" aria-label="Filter by lab"></select>
@@ -930,7 +1045,7 @@
                 <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <label for="admin-user-search" class="sr-only">Search user accounts</label>
                 <input type="text" id="admin-user-search" class="input search-input" data-i18n-placeholder="ph_search_users" placeholder="Search name, NIM, email, or role...">
-                <button type="button" class="search-clear" id="btn-clear-user-search" aria-label="Clear search" hidden>✕</button>
+                <button type="button" class="search-clear" id="btn-clear-user-search" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
               </div>
               <div class="date-controls">
                 <button type="button" class="btn btn-primary btn-sm" id="btn-add-user" data-i18n="btn_add_user">+ Add Account</button>
@@ -1091,7 +1206,10 @@
                     </div>
                   </div>
                   <div class="field is-full">
-                    <label for="login-password" data-i18n="lbl_password">Password</label>
+                    <div class="field-label-row">
+                      <label for="login-password" data-i18n="lbl_password">Password</label>
+                      <button type="button" class="text-link-btn" id="btn-open-forgot-pw" data-i18n="btn_forgot_pw">Forgot password?</button>
+                    </div>
                     <div class="input-icon-wrap">
                       <svg class="field-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                       <input type="password" id="login-password" class="input has-ico has-pw" autocomplete="current-password" data-i18n-placeholder="ph_password" placeholder="Enter password" required>
@@ -1223,6 +1341,24 @@
   </div>
 
   <footer class="app-footer">
+      <section class="landing-cta-section" aria-labelledby="landing-cta-title">
+        <div class="landing-cta-card">
+          <h2 class="landing-cta-title word-reveal" id="landing-cta-title" data-i18n-words="cta_final_title">
+            Ready to book a lab session in Building J?
+          </h2>
+          <p data-i18n="cta_final_desc">Check live availability right now or sign in with your UMS student account to submit a request.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-nav="monitoring" data-i18n="hero_cta_explore">Explore Lab Schedule</button>
+            <button type="button" class="btn btn-secondary" id="btn-cta-login" data-i18n="hero_cta_auth">Sign In / Register</button>
+          </div>
+        </div>
+      </section>
+    <div class="footer-signature" aria-hidden="true">
+      <div class="footer-photo"></div>
+      <svg class="footer-wordmark" viewBox="0 0 1200 283" focusable="false">
+        <text x="600" y="209" text-anchor="middle" textLength="1100" lengthAdjust="spacingAndGlyphs">LabSpace</text>
+      </svg>
+    </div>
     <div class="footer-inner">
       <span class="footer-copy" data-i18n="footer_left">&copy; 2026 LabSpace TI &middot; Informatics Engineering, FKI UMS. All rights reserved.</span>
       <div class="footer-meta">
@@ -1267,7 +1403,7 @@
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <h2 id="drawer-title" style="margin:0;font-size:1rem;" data-i18n="drawer_title">Account &amp; Preferences</h2>
-        <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close menu">✕</button>
+        <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <div id="drawer-user-box">
         <p class="field-hint" style="margin:0 0 8px;" data-i18n="drawer_status">Account Status</p>
@@ -1282,7 +1418,7 @@
           <button type="button" class="btn btn-secondary btn-sm" id="mob-btn-edit-profile" hidden data-i18n="menu_edit_profile">Edit Profile</button>
         </div>
       </div>
-      <div id="drawer-nav-wrap" hidden>
+      <div id="drawer-nav-wrap">
         <p class="field-hint" style="margin:0 0 8px;" data-i18n="drawer_workspace">Navigation</p>
         <nav id="drawer-nav-list" class="drawer-nav-list" aria-label="Workspace navigation"></nav>
       </div>
@@ -1308,7 +1444,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-slot-title">
       <div class="modal-head">
         <h2 id="modal-slot-title" data-i18n="modal_slot_title">Room Schedule Detail</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-slot" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-slot" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <div class="modal-body" id="modal-slot-body"></div>
       <div class="modal-foot">
@@ -1322,7 +1458,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-edit-res-title">
       <div class="modal-head">
         <h2 id="modal-edit-res-title" data-i18n="modal_edit_res_title">Edit Booking Request</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-edit-res" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-edit-res" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-edit-res">
         <div class="modal-body">
@@ -1372,11 +1508,12 @@
     <div class="modal-dialog is-wide" role="dialog" aria-modal="true" aria-labelledby="modal-permit-title">
       <div class="modal-head">
         <h2 id="modal-permit-title" data-i18n="modal_permit_title">E-Ticket &amp; Lab Usage Permit</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-permit" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-permit" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <div class="modal-body" id="permit-print-area"></div>
       <div class="modal-foot">
         <button type="button" class="btn btn-secondary" data-close-modal="modal-permit" data-i18n="btn_close">Close</button>
+        <button type="button" class="btn btn-secondary" id="btn-download-ics" data-i18n="btn_download_ics">Add to Calendar (.ics)</button>
         <button type="button" class="btn btn-secondary" id="btn-copy-permit-code" data-i18n="btn_copy_ticket">Copy Ticket Code</button>
         <button type="button" class="btn btn-primary" id="btn-print-permit" data-i18n="btn_print_pdf">Print / Save PDF</button>
       </div>
@@ -1388,7 +1525,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-verify-title">
       <div class="modal-head">
         <h2 id="modal-verify-title" data-i18n="modal_verify_title">Verify Booking Request</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-verify" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-verify" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-verify">
         <div class="modal-body">
@@ -1418,7 +1555,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-lab-crud-title">
       <div class="modal-head">
         <h2 id="modal-lab-crud-title" data-i18n="modal_add_lab">Add Lab Room</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-lab-crud" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-lab-crud" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-lab-crud">
         <div class="modal-body">
@@ -1462,7 +1599,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-jadwal-crud-title">
       <div class="modal-head">
         <h2 id="modal-jadwal-crud-title" data-i18n="modal_add_jadwal">Add Routine Practicum Schedule</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-jadwal-crud" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-jadwal-crud" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-jadwal-crud">
         <div class="modal-body">
@@ -1519,7 +1656,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-user-crud-title">
       <div class="modal-head">
         <h2 id="modal-user-crud-title" data-i18n="modal_add_user">Add User Account</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-user-crud" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-user-crud" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-user-crud">
         <div class="modal-body">
@@ -1564,7 +1701,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-admin-book-title">
       <div class="modal-head">
         <h2 id="modal-admin-book-title" data-i18n="modal_admin_book">Direct Booking / Admin Slot Block</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-admin-booking" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-admin-booking" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-admin-booking">
         <div class="modal-body">
@@ -1613,7 +1750,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
       <div class="modal-head">
         <h2 id="modal-confirm-title" data-i18n="modal_confirm_title">Confirm Action</h2>
-        <button type="button" class="icon-btn" data-close-modal="modal-confirm" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-confirm" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <div class="modal-body">
         <p id="modal-confirm-msg" style="margin:0;"></p>
@@ -1633,7 +1770,7 @@
           <h2 id="modal-profile-title" data-i18n="profile_modal_title">Account Settings</h2>
           <p id="modal-profile-sub" class="modal-head-sub" data-i18n="profile_modal_sub">Manage your identity card, contact details, security, and preferences.</p>
         </div>
-        <button type="button" class="icon-btn" data-close-modal="modal-profile-edit" aria-label="Close dialog">✕</button>
+        <button type="button" class="icon-btn" data-close-modal="modal-profile-edit" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
       <form id="form-profile-edit" novalidate>
         <div class="modal-body">
@@ -1781,81 +1918,50 @@
     </div>
   </div>
 
-  <!-- Floating Interactive Support Launcher & Widget -->
-  <div id="support-float-root" class="support-float-root">
-    <div id="support-widget" class="support-widget" role="dialog" aria-label="LabSpace Support Widget" hidden data-lenis-prevent>
-      <div class="support-widget-head">
-        <div class="support-widget-brand">
-          <span class="support-bot-avatar" aria-hidden="true">
-            <img src="assets/logo-ls.png?v=66" alt="" width="22" height="22" class="support-bot-logo">
-            <span class="support-online-dot"></span>
-          </span>
-          <div class="support-widget-titles">
-            <div class="support-widget-title-row">
-              <strong id="support-widget-title" data-i18n="ai_head_title">LabSpace AI</strong>
-              <span class="support-ai-badge" id="support-widget-badge">AI</span>
+  <!-- Modal: Forgot Password & OTP Reset -->
+  <div id="modal-forgot-pw" class="modal-backdrop" aria-hidden="true" data-lenis-prevent>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="modal-forgot-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-forgot-title" data-i18n="modal_forgot_title">Reset Account Password</h2>
+          <p class="modal-sub" data-i18n="modal_forgot_sub">Verify your registered UMS email or NIM to receive a one-time reset code.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-forgot-pw" aria-label="Close dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+      <form id="form-forgot-pw" novalidate>
+        <div class="modal-body">
+          <div id="forgot-alert" class="alert-box alert-error" hidden style="margin-bottom:12px;"></div>
+          <div id="forgot-otp-banner" class="alert-box alert-ok" hidden style="margin-bottom:12px;"></div>
+          <div id="forgot-step-1" class="form-grid">
+            <div class="field is-full">
+              <label for="forgot-identity" data-i18n="lbl_email_or_nim">UMS Email or Student ID</label>
+              <input type="text" id="forgot-identity" class="input mono" data-i18n-placeholder="ph_login_id" placeholder="e.g., l200240081@student.ums.ac.id or L200240081" required>
             </div>
-            <span class="support-widget-sub" id="support-widget-sub" data-i18n="cs_online_badge">Online · Building J FKI</span>
+          </div>
+          <div id="forgot-step-2" class="form-grid" hidden style="margin-top:12px;">
+            <div class="field is-full">
+              <label for="forgot-otp" data-i18n="lbl_reset_otp">6-Digit Verification Code</label>
+              <input type="text" id="forgot-otp" class="input mono" maxlength="6" placeholder="123456" autocomplete="one-time-code">
+            </div>
+            <div class="field is-full">
+              <label for="forgot-new-pass" data-i18n="profile_lbl_new_pass">New Password</label>
+              <input type="password" id="forgot-new-pass" class="input" minlength="6" data-i18n-placeholder="ph_reg_pass" placeholder="Minimum 6 characters">
+            </div>
+            <div class="field is-full">
+              <label for="forgot-confirm-pass" data-i18n="profile_lbl_confirm_pass">Confirm New Password</label>
+              <input type="password" id="forgot-confirm-pass" class="input" minlength="6" data-i18n-placeholder="profile_ph_confirm_pass" placeholder="Repeat new password">
+            </div>
           </div>
         </div>
-        <div class="support-widget-head-actions">
-          <button type="button" class="support-head-icon-btn" id="btn-ai-clear" title="Clear chat" aria-label="Clear chat">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-          </button>
-          <button type="button" class="support-head-icon-btn" id="btn-close-support" aria-label="Close support widget">✕</button>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-forgot-pw" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-forgot-submit" data-i18n="btn_send_otp">Send Reset Code</button>
         </div>
-      </div>
-
-      <div class="support-mode-bar support-widget-tabs" role="tablist" aria-label="Support channel">
-        <button type="button" class="support-mode-btn is-active" role="tab" aria-selected="true" data-support-mode="ai" id="btn-support-mode-ai">
-          <span data-i18n="support_tab_ai">Asisten AI</span>
-        </button>
-        <button type="button" class="support-mode-btn" role="tab" aria-selected="false" data-support-mode="cs" id="btn-support-mode-cs">
-          <span data-i18n="support_tab_cs">Chat CS / Lab Staff</span>
-          <span class="nav-count" id="support-cs-count">0</span>
-        </button>
-      </div>
-
-      <div id="support-panel-ai" class="support-panel is-active">
-        <div class="support-prompt-chips" id="ai-quick-prompts"></div>
-        <div id="ai-chat-stream" class="support-chat-stream support-widget-stream" data-lenis-prevent></div>
-        <form id="form-ai-chat" class="support-widget-composer">
-          <label for="ai-chat-input" class="sr-only">Tanya Asisten AI</label>
-          <input type="text" id="ai-chat-input" class="input" data-i18n-placeholder="ph_ai_input" placeholder="Tanya lab yang kosong hari ini, spek PC, atau E-Tiket..." autocomplete="off" required>
-          <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_send">Kirim</button>
-        </form>
-      </div>
-
-      <div id="support-panel-cs" class="support-panel">
-        <div id="cs-chat-stream" class="support-chat-stream support-widget-stream" data-lenis-prevent></div>
-        <form id="form-cs-chat" class="support-widget-cs-form">
-          <div class="support-cs-meta">
-            <select id="cs-topic-select" class="select input-compact" aria-label="Support topic">
-              <option value="schedule" data-i18n="cs_topic_schedule">Schedule &amp; Clash</option>
-              <option value="ticket" data-i18n="cs_topic_ticket">E-Ticket &amp; Key Pickup</option>
-              <option value="account" data-i18n="cs_topic_account">Account / NIM Issue</option>
-              <option value="facility" data-i18n="cs_topic_facility">Lab PC &amp; Software</option>
-            </select>
-            <span class="field-hint" id="cs-sender-hint"></span>
-          </div>
-          <div class="support-widget-composer">
-            <label for="cs-chat-input" class="sr-only">Message to lab support</label>
-            <input type="text" id="cs-chat-input" class="input" data-i18n-placeholder="ph_cs_input" placeholder="Describe your issue to Lab Technician CS..." autocomplete="off" required>
-            <button type="submit" class="btn btn-primary btn-sm" id="btn-cs-send" data-i18n="btn_send_cs">Send</button>
-          </div>
-        </form>
-      </div>
+      </form>
     </div>
-
-    <button type="button" class="support-fab" id="btn-support-fab" aria-expanded="false" aria-controls="support-widget">
-      <span class="support-fab-ico" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      </span>
-      <span class="support-fab-label" data-i18n="nav_support">Support</span>
-      <span class="support-fab-badge" id="support-fab-badge" hidden>0</span>
-    </button>
   </div>
 
   <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
+

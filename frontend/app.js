@@ -49,13 +49,13 @@
       tickets_empty_title: 'No approved E-Tickets yet',
       tickets_empty_desc: 'Once your booking is approved by a Lab Technician, your scannable QR pass appears here automatically for fast key pickup.',
       nav_support: 'Support',
-      support_tab_ai: 'Asisten AI',
+      support_tab_ai: 'AI Assistant',
       support_tab_cs: 'Chat CS / Lab Staff',
       ai_head_title: 'LabSpace AI',
-      ai_head_desc: 'Asisten Cerdas · Gedung J',
+      ai_head_desc: 'Virtual assistant · Building J',
       btn_clear_chat: 'Bersihkan Chat',
-      ph_ai_input: 'Tanya lab yang kosong hari ini, spek PC, atau E-Tiket...',
-      btn_send: 'Kirim',
+      ph_ai_input: 'Ask which labs are available, PC specs, or E-Tickets...',
+      btn_send: 'Send',
       cs_head_title: 'Direct Chat with Building J Lab Staff (CS)',
       cs_head_desc: 'Handled by Informatics Laboratory Technicians during service hours (Mon - Sat, 07:30 - 17:00 WIB).',
       cs_online_badge: 'Desk Active',
@@ -65,8 +65,15 @@
       cs_topic_facility: 'Lab PC & Software',
       ph_cs_input: 'Describe your issue to Lab Technician CS...',
       btn_send_cs: 'Send to CS',
+      support_dialog_label: 'LabSpace Support',
+      support_channel_label: 'Support channel',
+      support_clear_label: 'Clear chat',
+      support_close_label: 'Close support widget',
+      ai_input_label: 'Ask LabSpace AI',
+      cs_input_label: 'Message lab support',
+      support_topic_label: 'Support topic',
       btn_menu: 'Menu',
-      drawer_workspace: 'Workspace Menu',
+      drawer_workspace: 'Navigation',
       menu_edit_profile: 'Edit Profile & Password',
       profile_lbl_avatar: 'Character Avatar',
       profile_modal_title: 'Account Settings',
@@ -111,7 +118,7 @@
       notif_empty: 'No recent notifications yet.',
       menu_label: 'Menu',
       cta_request_lab: 'Request Lab Usage',
-      hero_kicker: 'Informatics Engineering · Building J FKI UMS',
+      hero_edition: 'Informatics Engineering · Building J FKI UMS',
       hero_title: 'Real-time computer lab scheduling and booking for Building J.',
       hero_desc: 'Check empty rooms between regular practicum classes, avoid double-booked slots automatically, and obtain an official lab permit e-ticket in one place.',
       hero_cta_explore: 'Explore Lab Schedule',
@@ -120,8 +127,13 @@
       stat_active_rooms: 'Operational Labs',
       stat_open_today: 'Open Slots Today',
       stat_hours: 'Operating Hours',
-      hero_snapshot_label: 'LIVE SNAPSHOT · BUILDING J',
+      hero_snapshot_label: 'Live Snapshot · Building J',
       hero_open_board: 'Open Full Board →',
+      lab_expand: 'View Lab Schedule',
+      lab_tour: 'Building J labs',
+      tour_close: 'Close',
+      tour_all: 'All labs',
+      tour_help: 'Drag to rotate the model. Select a monitor or lab code to zoom in and check availability.',
       pinned_eyebrow: 'HOW LABSPACE WORKS',
       pinned_title: 'Four structured steps from checking empty rooms to key pickup.',
       pinned_lead: 'Built around real student and lab technician workflows so students never guess room availability and technicians never process clashing bookings.',
@@ -228,6 +240,9 @@
       day_6: 'Saturday',
       btn_add_jadwal: '+ Add Schedule',
       col_lab: 'Lab',
+      col_day: 'Day',
+      col_course: 'Course',
+      opt_all_labs: 'All labs',
       col_day_time: 'Day & Time',
       col_course_class: 'Course & Class',
       col_instructor: 'Instructor',
@@ -303,7 +318,7 @@
       faq1_q: 'How long does Lab Technician approval take after submitting?',
       faq1_a: 'Requests submitted during service hours (Mon – Sat, 07:30 – 17:00 WIB) are typically reviewed within 15 to 45 minutes. Once approved, your QR E-Ticket and notification appear automatically.',
       faq2_q: 'Can I edit or cancel a reservation if my team schedule changes?',
-      faq2_a: 'Yes. Open My Bookings while your request is still Pending to edit the room, time slot, or participant count—or cancel anytime so the slot opens back up for other students.',
+      faq2_a: 'Yes. Open My Bookings while your request is still Pending to edit the room, time slot, or participant count, or cancel anytime so the slot opens back up for other students.',
       faq3_q: 'Do all team members need to book separately for one project session?',
       faq3_a: 'No. Only one person in charge (PIC) needs to submit the booking, then list the total participants and team members inside the form.',
       faq4_q: 'Why is a specific room marked as Maintenance?',
@@ -313,7 +328,7 @@
       mob_book: 'Book',
       mob_tickets: 'Tickets',
       mob_admin: 'Admin',
-      drawer_title: 'Account & Preferences',
+      drawer_title: 'Menu',
       drawer_status: 'Account Status',
       drawer_lang: 'Language / Bahasa',
       btn_sign_in_account: 'Sign In to Account',
@@ -380,7 +395,18 @@
       lbl_nim: 'Student ID (NIM)',
       lbl_ums_email: 'UMS Email',
       ph_reg_pass: 'Minimum 6 characters',
-      btn_create_enter: 'Create Account & Sign In'
+      btn_create_enter: 'Create Account & Sign In',
+      btn_forgot_pw: 'Forgot password?',
+      modal_forgot_title: 'Reset Account Password',
+      modal_forgot_sub: 'Verify your registered UMS email or NIM to receive a one-time reset code.',
+      lbl_reset_otp: '6-Digit Verification Code',
+      btn_send_otp: 'Send Reset Code',
+      btn_reset_pw: 'Update Password',
+      checkin_title: 'Desk Key Handover & Ticket Check-In',
+      checkin_desc: 'Enter or scan a student\'s E-Ticket code at Floor 2 Technician Desk to verify approval and issue the room key.',
+      ph_checkin_code: 'e.g., LS-2026-0181',
+      btn_verify_ticket: 'Verify Ticket',
+      btn_download_ics: 'Add to Calendar (.ics)'
     },
     id: {
       skip_content: 'Langsung ke konten utama',
@@ -426,8 +452,15 @@
       cs_topic_facility: 'PC Lab & Software',
       ph_cs_input: 'Tulis kendala Anda untuk dibantu CS / Laboran...',
       btn_send_cs: 'Kirim ke CS',
+      support_dialog_label: 'Pusat Bantuan LabSpace',
+      support_channel_label: 'Kanal bantuan',
+      support_clear_label: 'Bersihkan chat',
+      support_close_label: 'Tutup panel bantuan',
+      ai_input_label: 'Tanya Asisten AI',
+      cs_input_label: 'Pesan ke bantuan laboratorium',
+      support_topic_label: 'Topik bantuan',
       btn_menu: 'Menu',
-      drawer_workspace: 'Menu Ruang Kerja',
+      drawer_workspace: 'Navigasi',
       menu_edit_profile: 'Edit Profil & Sandi',
       profile_lbl_avatar: 'Karakter Avatar',
       profile_modal_title: 'Pengaturan Akun',
@@ -472,7 +505,7 @@
       notif_empty: 'Belum ada pemberitahuan terbaru.',
       menu_label: 'Menu',
       cta_request_lab: 'Ajukan Pemakaian Lab',
-      hero_kicker: 'Teknik Informatika · Gedung J FKI UMS',
+      hero_edition: 'Teknik Informatika · Gedung J FKI UMS',
       hero_title: 'Jadwal dan reservasi ruang lab komputer Gedung J secara real-time.',
       hero_desc: 'Cek ruangan kosong di sela praktikum rutin, cegah jadwal bentrok secara otomatis, dan unduh surat izin e-tiket resmi dalam satu tempat.',
       hero_cta_explore: 'Lihat Jadwal Lab',
@@ -481,8 +514,13 @@
       stat_active_rooms: 'Lab Beroperasi',
       stat_open_today: 'Slot Kosong Hari Ini',
       stat_hours: 'Jam Layanan',
-      hero_snapshot_label: 'KONDISI SAAT INI · GEDUNG J',
+      hero_snapshot_label: 'Kondisi Saat Ini · Gedung J',
       hero_open_board: 'Buka Jadwal Lengkap →',
+      lab_expand: 'Lihat Jadwal Lab',
+      lab_tour: 'Lab Gedung J',
+      tour_close: 'Tutup',
+      tour_all: 'Semua lab',
+      tour_help: 'Geser untuk memutar miniatur. Pilih monitor atau kode lab untuk memperbesar tampilan dan melihat ketersediaan.',
       pinned_eyebrow: 'ALUR KERJA LABSPACE',
       pinned_title: 'Empat langkah terstruktur dari cek ruang kosong hingga ambil kunci.',
       pinned_lead: 'Dirancang mengikuti alur nyata mahasiswa dan laboran agar pengecekan ruang tidak perlu menebak dan verifikasi bebas bentrok.',
@@ -589,6 +627,9 @@
       day_6: 'Sabtu',
       btn_add_jadwal: '+ Tambah Jadwal',
       col_lab: 'Lab',
+      col_day: 'Hari',
+      col_course: 'Mata Kuliah',
+      opt_all_labs: 'Semua lab',
       col_day_time: 'Hari & Jam',
       col_course_class: 'Mata Kuliah & Kelas',
       col_instructor: 'Pengampu',
@@ -664,7 +705,7 @@
       faq1_q: 'Berapa lama persetujuan Laboran setelah pengajuan dikirim?',
       faq1_a: 'Permohonan pada jam layanan (Senin – Sabtu, 07:30 – 17:00 WIB) umumnya diproses dalam 15 hingga 45 menit. Setelah disetujui, E-Tiket QR dan notifikasi muncul otomatis.',
       faq2_q: 'Apakah reservasi bisa diubah atau dibatalkan jika jadwal tim berubah?',
-      faq2_a: 'Bisa. Buka menu Reservasi Saya selama status masih Pending untuk mengubah ruang, jam, atau jumlah peserta—atau batalkan kapan saja agar slot kembali terbuka.',
+      faq2_a: 'Bisa. Buka menu Reservasi Saya selama status masih Pending untuk mengubah ruang, jam, atau jumlah peserta, atau batalkan kapan saja agar slot kembali terbuka.',
       faq3_q: 'Apakah seluruh anggota kelompok harus mengajukan booking satu per satu?',
       faq3_a: 'Tidak perlu. Cukup satu penanggung jawab (PJ) yang mengirim pengajuan, lalu cantumkan total peserta dan nama anggota di dalam formulir.',
       faq4_q: 'Mengapa salah satu ruang bertanda Maintenance?',
@@ -674,7 +715,7 @@
       mob_book: 'Ajukan',
       mob_tickets: 'Tiket',
       mob_admin: 'Laboran',
-      drawer_title: 'Akun & Preferensi',
+      drawer_title: 'Menu',
       drawer_status: 'Status Akun',
       drawer_lang: 'Bahasa / Language',
       btn_sign_in_account: 'Masuk ke Akun',
@@ -741,7 +782,18 @@
       lbl_nim: 'NIM',
       lbl_ums_email: 'Email UMS',
       ph_reg_pass: 'Minimal 6 karakter',
-      btn_create_enter: 'Buat Akun & Masuk'
+      btn_create_enter: 'Buat Akun & Masuk',
+      btn_forgot_pw: 'Lupa kata sandi?',
+      modal_forgot_title: 'Atur Ulang Kata Sandi',
+      modal_forgot_sub: 'Verifikasi email UMS atau NIM terdaftar untuk mendapatkan kode reset sekali pakai.',
+      lbl_reset_otp: 'Kode Verifikasi 6 Digit',
+      btn_send_otp: 'Kirim Kode Reset',
+      btn_reset_pw: 'Perbarui Kata Sandi',
+      checkin_title: 'Cek Tiket & Serah-Terima Kunci Ruang',
+      checkin_desc: 'Masukkan atau scan kode E-Tiket mahasiswa di meja teknisi Lt. 2 untuk validasi persetujuan dan penyerahan kunci.',
+      ph_checkin_code: 'Contoh: LS-2026-0181',
+      btn_verify_ticket: 'Cek Tiket',
+      btn_download_ics: 'Simpan ke Kalender (.ics)'
     }
   };
 
@@ -1282,7 +1334,11 @@
   let confirmCallback = null;
   let pendingAuthCallback = null;
   let lenisInstance = null;
-  let gsapCtx = null;
+
+  function labSearchText(lab) {
+    return [lab.kode, lab.nama, lab.namaId, lab.spesifikasi, ...Object.values(lab.specsDetail || {})]
+      .join(' ').toLowerCase();
+  }
 
   function labDisplayName(lab) {
     if (!lab) return '-';
@@ -1317,7 +1373,7 @@
           : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const cls = type === 'error' ? 'is-error' : type === 'warn' ? 'is-warn' : type === 'info' ? 'is-info' : '';
       toast.className = `toast-item ${cls}`.trim();
-      toast.innerHTML = `<div class="toast-body"><span class="toast-icon">${iconSvg}</span><span>${escapeHtml(message)}</span></div><button type="button" class="toast-close" aria-label="Close notification">✕</button><span class="toast-progress" aria-hidden="true"></span>`;
+      toast.innerHTML = `<div class="toast-body"><span class="toast-icon">${iconSvg}</span><span>${escapeHtml(message)}</span></div><button type="button" class="toast-close" aria-label="Close notification"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="toast-progress" aria-hidden="true"></span>`;
       const removeToast = () => {
         if (!toast.isConnected || toast.classList.contains('is-leaving')) return;
         toast.classList.add('is-leaving');
@@ -1343,6 +1399,10 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    requestAnimationFrame(() => {
+      const browserColor = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      document.querySelector('meta[name="theme-color"]').content = browserColor;
+    });
     localStorage.setItem(THEME_KEY, theme);
     const btn = document.getElementById('btn-theme-toggle');
     if (btn) {
@@ -1370,6 +1430,17 @@
 
   function applyI18n(announce = false, { render = true } = {}) {
     document.documentElement.lang = isId() ? 'id' : 'en';
+    document.getElementById('btn-support-fab').title = tr('nav_support');
+    document.getElementById('support-widget').setAttribute('aria-label', tr('support_dialog_label'));
+    document.getElementById('btn-ai-clear').setAttribute('aria-label', tr('support_clear_label'));
+    document.getElementById('btn-ai-clear').setAttribute('title', tr('support_clear_label'));
+    document.getElementById('btn-close-support').setAttribute('aria-label', tr('support_close_label'));
+    document.querySelector('.support-mode-bar')?.setAttribute('aria-label', tr('support_channel_label'));
+    document.querySelector('label[for="ai-chat-input"]')?.replaceChildren(document.createTextNode(tr('ai_input_label')));
+    document.querySelector('label[for="cs-chat-input"]')?.replaceChildren(document.createTextNode(tr('cs_input_label')));
+    document.getElementById('cs-topic-select')?.setAttribute('aria-label', tr('support_topic_label'));
+    document.getElementById('btn-open-drawer').setAttribute('aria-label', isId() ? 'Buka menu' : 'Open menu');
+    document.getElementById('btn-close-drawer').setAttribute('aria-label', isId() ? 'Tutup menu' : 'Close menu');
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.lang === state.lang);
     });
@@ -1394,8 +1465,10 @@
     populateSelects();
     updateHeaderAndCounts();
     if (render) {
+      updateViewLabels(state.activeView, currentRole());
+      renderSupportCenter();
       if (state.activeView === 'landing') {
-        renderLanding({ animate: false });
+        renderLanding();
         setupLandingScrollAnimations();
       }
       if (state.activeView === 'monitoring') renderMonitoring({ animate: false });
@@ -1414,231 +1487,32 @@
     const raw = (text || el.dataset.rawText || el.textContent || '').trim();
     el.dataset.rawText = raw;
     el.setAttribute('aria-label', raw);
-    const words = raw.split(/\s+/).filter(Boolean);
+    // Keep the building name together during the word reveal.
+    const display = el.id === 'hero-title' ? raw.replace(/(Building|Gedung) J/, '$1\u00a0J') : raw;
+    const words = display.split(/[ \n\t]+/).filter(Boolean);
     el.innerHTML = words
       .map((w) => `<span class="word-mask" aria-hidden="true"><span class="word-inner">${escapeHtml(w)}</span></span>`)
       .join(' ');
   }
 
   function initSmoothScroll() {
-    if (typeof window.Lenis !== 'function') return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (lenisInstance) return;
-    lenisInstance = new window.Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      syncTouch: false,
-      prevent: (node) => Boolean(node && node.closest && node.closest('.modal-backdrop, .mobile-drawer, .notif-popover, .user-menu-popover, .support-widget'))
-    });
-    if (window.ScrollTrigger) {
-      lenisInstance.on('scroll', () => {
-        if (state.activeView === 'landing') window.ScrollTrigger.update();
-      });
-    }
-    if (window.gsap && window.gsap.ticker) {
-      window.gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
-      });
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (time) => {
-        lenisInstance.raf(time);
-        requestAnimationFrame(raf);
-      };
-      requestAnimationFrame(raf);
-    }
+    /* Native browser scroll preserved: zero scroll-jacking (DESIGN.md v70) */
   }
 
   function setupLandingScrollAnimations() {
-    if (!window.gsap) return;
-    if (window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
-    if (gsapCtx) {
-      gsapCtx.revert();
-      gsapCtx = null;
-    }
-
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || state.activeView !== 'landing') {
-      document.querySelectorAll('.word-inner').forEach((w) => {
-        w.style.transform = 'none';
-        w.style.opacity = '1';
+    const stepKeys = ['step1_title', 'step2_title', 'step3_title', 'step4_title'];
+    if (window.LabSpaceMotion && typeof window.LabSpaceMotion.setupLandingChoreography === 'function') {
+      window.LabSpaceMotion.setupLandingChoreography({
+        activeView: state.activeView,
+        getStepTitle: (idx) => tr(stepKeys[idx] || stepKeys[0]),
+        onStepJump: (idx, card) => {
+          if (idx === 0) switchView('monitoring', card);
+          else if (idx === 1) switchView('reservasi', card);
+          else if (idx === 2) switchView(currentRole() === 'laboran' ? 'laboran' : 'monitoring', card);
+          else if (idx === 3) switchView(currentRole() === 'mahasiswa' ? 'riwayat' : 'monitoring', card);
+        }
       });
-      return;
     }
-
-    gsapCtx = window.gsap.context(() => {
-      const heroWords = document.querySelectorAll('#hero-title .word-inner');
-      if (heroWords.length) {
-        window.gsap.fromTo(
-          heroWords,
-          { yPercent: 105, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.65, stagger: 0.045, ease: 'power3.out', clearProps: 'transform,opacity,willChange' }
-        );
-      }
-
-      const heroSub = document.querySelectorAll('.hero-kicker-row, .hero-desc, .hero-cta-row, .hero-live-item');
-      if (heroSub.length) {
-        window.gsap.fromTo(
-          heroSub,
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.52, stagger: 0.06, delay: 0.08, ease: 'power3.out', clearProps: 'transform,opacity,willChange' }
-        );
-      }
-
-      const heroCard = document.querySelector('.hero-preview-card');
-      if (heroCard) {
-        window.gsap.fromTo(
-          heroCard,
-          { y: 22, opacity: 0, scale: 0.985 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.58, delay: 0.12, ease: 'power3.out', clearProps: 'transform,opacity,willChange' }
-        );
-      }
-
-      const snapRows = document.querySelectorAll('#hero-snapshot-list .snapshot-row');
-      if (snapRows.length) {
-        window.gsap.fromTo(
-          snapRows,
-          { x: 14, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.42, stagger: 0.055, delay: 0.22, ease: 'power3.out', clearProps: 'transform,opacity,willChange' }
-        );
-      }
-
-      document.querySelectorAll('.word-reveal:not(#hero-title)').forEach((heading) => {
-        const words = heading.querySelectorAll('.word-inner');
-        if (!words.length) return;
-        window.gsap.fromTo(
-          words,
-          { yPercent: 105, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.55,
-            stagger: 0.035,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity,willChange',
-            scrollTrigger: {
-              trigger: heading,
-              start: 'top 88%',
-              once: true
-            }
-          }
-        );
-      });
-
-      const scrollStagger = (selector, triggerSelector, opts = {}) => {
-        const els = Array.from(document.querySelectorAll(selector));
-        if (!els.length || !window.ScrollTrigger) return;
-        window.gsap.fromTo(
-          els,
-          { y: opts.y ?? 22, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: opts.duration ?? 0.5,
-            stagger: opts.stagger ?? 0.075,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity,willChange',
-            scrollTrigger: {
-              trigger: document.querySelector(triggerSelector) || els[0],
-              start: opts.start || 'top 87%',
-              once: true
-            }
-          }
-        );
-      };
-
-      scrollStagger('.landing-feature-card', '.landing-features-grid', { y: 24, stagger: 0.08 });
-      scrollStagger('#landing-labs-grid .landing-lab-card', '#landing-labs-grid', { y: 24, stagger: 0.075 });
-      scrollStagger('.landing-info-card', '.landing-rules-grid', { y: 24, stagger: 0.09 });
-      scrollStagger('.landing-faq-list .faq-item', '.landing-faq-list', { y: 20, stagger: 0.07 });
-      scrollStagger('.landing-cta-card', '.landing-cta-section', { y: 22, stagger: 0 });
-
-      const stepCards = Array.from(document.querySelectorAll('.workflow-step-card'));
-      const progressBar = document.getElementById('pinned-progress-bar');
-      const stepNumEl = document.getElementById('pinned-step-num');
-      const stepCapEl = document.getElementById('pinned-step-caption');
-      const stepKeys = ['step1_title', 'step2_title', 'step3_title', 'step4_title'];
-
-      let lastStepIdx = -1;
-      const activateStep = (idx) => {
-        const clamped = Math.max(0, Math.min(stepCards.length - 1, idx));
-        if (clamped === lastStepIdx) return;
-        lastStepIdx = clamped;
-        stepCards.forEach((c, i) => c.classList.toggle('is-active', i === clamped));
-        if (progressBar) progressBar.style.width = `${((clamped + 1) / stepCards.length) * 100}%`;
-        if (stepNumEl) stepNumEl.textContent = `0${clamped + 1} / 0${stepCards.length}`;
-        if (stepCapEl) stepCapEl.textContent = tr(stepKeys[clamped]);
-      };
-
-      let isHoveringSteps = false;
-      const stepsList = document.getElementById('pinned-steps-list');
-      if (stepsList) {
-        stepsList.onmouseenter = () => { isHoveringSteps = true; };
-        stepsList.onmouseleave = () => { isHoveringSteps = false; };
-      }
-      stepCards.forEach((card, i) => {
-        card.setAttribute('tabindex', '0');
-        card.onmouseenter = () => { isHoveringSteps = true; activateStep(i); };
-        card.onfocus = () => activateStep(i);
-        card.onclick = () => {
-          activateStep(i);
-          if (i === 0) switchView('monitoring', card);
-          else if (i === 1) switchView('reservasi', card);
-          else if (i === 2) switchView(currentRole() === 'laboran' ? 'laboran' : 'monitoring', card);
-          else if (i === 3) switchView(currentRole() === 'mahasiswa' ? 'riwayat' : 'monitoring', card);
-        };
-      });
-
-      if (window.ScrollTrigger && stepCards.length) {
-        const mm = window.gsap.matchMedia();
-        mm.add('(min-width: 900px)', () => {
-          const pinnedWrap = document.getElementById('landing-pinned-wrap');
-          if (!pinnedWrap) return;
-
-          window.ScrollTrigger.create({
-            trigger: pinnedWrap,
-            start: 'top 58%',
-            end: 'bottom 58%',
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (isHoveringSteps) return;
-              const idx = Math.min(stepCards.length - 1, Math.floor(self.progress * stepCards.length));
-              activateStep(idx);
-            }
-          });
-        });
-
-        mm.add('(max-width: 899px)', () => {
-          stepCards.forEach((card, i) => {
-            window.ScrollTrigger.create({
-              trigger: card,
-              start: 'top 68%',
-              end: 'bottom 35%',
-              onEnter: () => activateStep(i),
-              onEnterBack: () => activateStep(i)
-            });
-          });
-        });
-      }
-    });
-
-    if (window.ScrollTrigger) {
-      window.ScrollTrigger.refresh();
-    }
-  }
-
-  function animateCardsWithMotion(selector) {
-    if (!window.Motion || typeof window.Motion.animate !== 'function') return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const els = document.querySelectorAll(selector);
-    if (!els.length) return;
-    window.Motion.animate(
-      els,
-      { opacity: [0, 1], y: [14, 0] },
-      { duration: 0.36, delay: window.Motion.stagger(0.055), easing: [0.22, 1, 0.36, 1] }
-    );
   }
 
   /* Slot collision validation */
@@ -1807,10 +1681,9 @@
 
     document.body.classList.toggle('is-authenticated', isLogged);
     const routePill = document.getElementById('header-route-pill');
-    const drawerNavWrap = document.getElementById('drawer-nav-wrap');
     const cfSidebar = document.getElementById('cf-sidebar');
     if (routePill) routePill.hidden = !isLogged;
-    if (drawerNavWrap) drawerNavWrap.hidden = !isLogged;
+    document.getElementById('drawer-user-box').hidden = !isLogged;
     if (cfSidebar) cfSidebar.hidden = !isLogged;
     if (!isLogged) document.body.classList.remove('sidebar-collapsed');
 
@@ -1825,8 +1698,8 @@
     document.getElementById('nav-tab-riwayat').hidden = !isMahasiswa;
     document.getElementById('nav-tab-laboran').hidden = !isLaboran;
 
+    renderDrawerNav({ isMahasiswa, isLaboran, myCount, pendingCount });
     if (isLogged) {
-      renderDrawerNav({ isMahasiswa, isLaboran, myCount, pendingCount });
       renderCloudflareSidebar({ isMahasiswa, isLaboran, myCount, pendingCount });
     }
 
@@ -1892,7 +1765,7 @@
       } else {
         const myList = user ? state.reservasis.filter((r) => r.user_id === user.id || r.pemohon_nim === user.nim) : [];
         const activeMine = myList.filter((r) => r.status === 'pending' || r.status === 'approved').length;
-        const approvedMine = myList.filter((r) => r.status === 'approved').length;
+        const approvedMine = myList.filter((r) => ticketState(r) === 'ready').length;
         menuStat1Val.textContent = String(activeMine);
         menuStat1Lbl.textContent = isId() ? 'Booking Aktif' : 'Active Bookings';
         menuStat2Val.textContent = String(approvedMine);
@@ -1920,7 +1793,7 @@
       const active = ltab
         ? state.activeView === 'laboran' && state.activeLaboranTab === ltab
         : state.activeView === view;
-      return `<button type="button" class="drawer-nav-item ${active ? 'is-active' : ''}" data-drawer-view="${view}" ${ltab ? `data-drawer-ltab="${ltab}"` : ''}>
+      return `<button type="button" class="drawer-nav-item ${active ? 'is-active' : ''}" data-drawer-view="${view}" ${active ? 'aria-current="page"' : ''} ${ltab ? `data-drawer-ltab="${ltab}"` : ''}>
         <span>${escapeHtml(label)}</span>
         ${badge !== null ? `<span class="nav-count">${badge}</span>` : ''}
       </button>`;
@@ -1936,7 +1809,7 @@
         ${item(tr('ltab_users'), 'laboran', 'users', state.users.length)}
       `;
     } else if (isMahasiswa) {
-      const readyTickets = state.reservasis.filter((r) => r.pemohon_nim === currentUser()?.nim && r.status === 'approved').length;
+      const readyTickets = state.reservasis.filter((r) => r.pemohon_nim === currentUser()?.nim && ticketState(r) === 'ready').length;
       list.innerHTML = `
         ${item(tr('nav_availability'), 'monitoring')}
         ${item(tr('nav_book'), 'reservasi')}
@@ -1947,7 +1820,11 @@
         ${item(tr('nav_tickets'), 'tickets', '', readyTickets)}
       `;
     } else {
-      list.innerHTML = '';
+      list.innerHTML = `
+        ${item(tr('nav_overview'), 'landing')}
+        ${item(tr('nav_availability'), 'monitoring')}
+        ${item(tr('nav_book'), 'reservasi')}
+      `;
     }
   }
 
@@ -1980,7 +1857,7 @@
       const active = ltab
         ? state.activeView === 'laboran' && state.activeLaboranTab === ltab
         : state.activeView === view;
-      return `<button type="button" class="cf-nav-item ${active ? 'is-active' : ''}" data-cf-view="${view}" ${ltab ? `data-cf-ltab="${ltab}"` : ''} title="${escapeHtml(label)}">
+      return `<button type="button" class="cf-nav-item ${active ? 'is-active' : ''}" data-cf-view="${view}" ${active ? 'aria-current="page"' : ''} ${ltab ? `data-cf-ltab="${ltab}"` : ''} title="${escapeHtml(label)}">
         <span class="cf-nav-item-main">${icons[icon] || ''}<span class="cf-item-label">${escapeHtml(label)}</span></span>
         ${badge !== null ? `<span class="cf-nav-badge">${badge}</span>` : ''}
       </button>`;
@@ -2003,7 +1880,7 @@
         ${adminRows ? `<div class="cf-nav-group-label">${escapeHtml(tr('cf_group_admin'))}</div>${adminRows}` : ''}
       `;
     } else if (isMahasiswa) {
-      const readyTickets = state.reservasis.filter((r) => r.pemohon_nim === currentUser()?.nim && r.status === 'approved').length;
+      const readyTickets = state.reservasis.filter((r) => r.pemohon_nim === currentUser()?.nim && ticketState(r) === 'ready').length;
       const mRows = [
         row(tr('nav_availability'), 'calendar', 'monitoring'),
         row(tr('nav_book'), 'plus', 'reservasi'),
@@ -2073,43 +1950,19 @@
     return `${prefix}/`;
   }
 
-  function updateLiveClocks() {
+  function updateLiveClocks({ refreshLanding = false } = {}) {
     const wib = getWibNow();
     const clockEl = document.getElementById('live-wib-clock');
     if (clockEl) {
       clockEl.textContent = isId() ? `Waktu kampus: ${wib.hhmm} WIB` : `Campus time: ${wib.hhmm} WIB`;
     }
     const lClock = document.getElementById('landing-wib-clock');
-    if (lClock) {
-      lClock.textContent = `${wib.hhmm} WIB`;
+    if (refreshLanding && state.activeView === 'landing' && lClock && lClock.textContent !== `${wib.hhmm} WIB`) {
+      renderLanding({ clockTick: true });
     }
   }
 
-  function switchView(viewName, triggerEl = null, { syncHistory = true, isBoot = false } = {}) {
-    const role = currentRole();
-    if ((viewName === 'login' || viewName === 'register') && role !== 'guest') {
-      viewName = role === 'laboran' ? 'laboran' : 'monitoring';
-    }
-    if ((viewName === 'reservasi' || viewName === 'riwayat' || viewName === 'finder' || viewName === 'tickets') && role === 'guest') {
-      openAuthModal('login', triggerEl, () => switchView(viewName));
-      return;
-    }
-    if ((viewName === 'reservasi' || viewName === 'riwayat' || viewName === 'finder' || viewName === 'tickets') && role === 'laboran') {
-      viewName = 'laboran';
-    }
-
-    state.activeView = viewName;
-    saveState();
-
-    if (!IS_FILE_PROTO && syncHistory && window.history && typeof window.history.pushState === 'function') {
-      const targetUrl = pathForView(viewName);
-      if (window.location.pathname !== targetUrl) {
-        try {
-          window.history.pushState({ view: viewName }, '', targetUrl);
-        } catch {}
-      }
-    }
-
+  function updateViewLabels(viewName, role) {
     const pageHead = document.getElementById('workspace-page-head');
     pageHead.hidden = viewName === 'landing' || viewName === 'login' || viewName === 'register';
 
@@ -2238,21 +2091,54 @@
       };
       routePill.textContent = pillLabels[viewName] || tr('nav_availability');
     }
+  }
+
+  function switchView(viewName, triggerEl = null, { syncHistory = true, isBoot = false } = {}) {
+    const role = currentRole();
+    if ((viewName === 'login' || viewName === 'register') && role !== 'guest') {
+      viewName = role === 'laboran' ? 'laboran' : 'monitoring';
+    }
+    if ((viewName === 'reservasi' || viewName === 'riwayat' || viewName === 'finder' || viewName === 'tickets') && role === 'guest') {
+      openAuthModal('login', triggerEl, () => switchView(viewName));
+      return;
+    }
+    if ((viewName === 'reservasi' || viewName === 'riwayat' || viewName === 'finder' || viewName === 'tickets') && role === 'laboran') {
+      viewName = 'laboran';
+    }
+
+    const tour = document.getElementById('lab-tour');
+    if (viewName !== 'landing' && tour.open) tour.close();
+    if (state.activeView === 'landing' && viewName === 'monitoring' &&
+        triggerEl?.matches('#btn-hero-explore, [data-nav="monitoring"]')) {
+      state.searchQuery = '';
+      state.labFilter = 'all';
+    }
+    const previousView = state.activeView;
+    if (previousView !== viewName) window.LabSpaceMotion?.finishEntrances?.();
+    state.activeView = viewName;
+    saveState();
+
+    if (!IS_FILE_PROTO && syncHistory && window.history && typeof window.history.pushState === 'function') {
+      const targetUrl = pathForView(viewName);
+      if (window.location.pathname !== targetUrl) {
+        try {
+          window.history.pushState({ view: viewName }, '', targetUrl);
+        } catch {}
+      }
+    }
+
+    updateViewLabels(viewName, role);
 
     document.querySelectorAll('.view-panel').forEach((p) => {
-      const isTarget = p.id === `view-${viewName}`;
-      if (isTarget) {
-        if (!isBoot) {
-          p.classList.remove('is-active');
-          void p.offsetWidth;
-        }
-        p.classList.add('is-active');
-      } else {
-        p.classList.remove('is-active');
-      }
+      p.classList.toggle('is-active', p.id === `view-${viewName}`);
     });
     document.querySelectorAll('[data-nav]').forEach((el) => {
-      el.classList.toggle('is-active', el.dataset.nav === viewName);
+      const active = el.dataset.nav === viewName;
+      el.classList.toggle('is-active', active);
+      if (el.matches('.nav-tab, .mob-nav-btn')) {
+        if (active) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      }
     });
     if (currentUser()) {
       const role = currentRole();
@@ -2261,21 +2147,12 @@
       const payload = { isMahasiswa: role === 'mahasiswa', isLaboran: role === 'laboran', myCount, pendingCount };
       renderDrawerNav(payload);
       renderCloudflareSidebar(payload);
-    }
-
-    if (lenisInstance) {
-      lenisInstance.scrollTo(0, { immediate: true });
     } else {
-      window.scrollTo(0, 0);
+      renderDrawerNav({});
     }
 
-    if (viewName === 'landing') {
-      renderLanding();
-      setupLandingScrollAnimations();
-    } else if (gsapCtx) {
-      gsapCtx.revert();
-      gsapCtx = null;
-    }
+    if (viewName === 'landing') renderLanding();
+    else window.LabSpaceMotion?.revertLanding?.();
 
     if (viewName === 'login') {
       const err = document.getElementById('login-error');
@@ -2283,7 +2160,11 @@
       const pw = document.getElementById('login-password');
       if (pw) pw.type = 'password';
       const idInp = document.getElementById('login-identity');
-      if (idInp) window.setTimeout(() => idInp.focus(), 40);
+      if (idInp) {
+        window.setTimeout(() => {
+          try { idInp.focus({ preventScroll: true }); } catch (_) { idInp.focus(); }
+        }, 220);
+      }
     }
     if (viewName === 'register') {
       const err = document.getElementById('register-error');
@@ -2291,15 +2172,42 @@
       const pw = document.getElementById('reg-password');
       if (pw) pw.type = 'password';
       const nameInp = document.getElementById('reg-name');
-      if (nameInp) window.setTimeout(() => nameInp.focus(), 40);
+      if (nameInp) {
+        window.setTimeout(() => {
+          try { nameInp.focus({ preventScroll: true }); } catch (_) { nameInp.focus(); }
+        }, 220);
+      }
     }
-    if (viewName === 'monitoring') renderMonitoring();
+    if (viewName === 'monitoring') renderMonitoring({ animate: false });
     if (viewName === 'reservasi') renderReservationFormContext();
     if (viewName === 'riwayat') renderMineTable();
     if (viewName === 'laboran') renderLaboranPanels();
     if (viewName === 'finder') renderSmartFinder();
     if (viewName === 'labs') renderStudentLabsDirectory();
     if (viewName === 'tickets') renderTicketWallet();
+
+    const activePanel = document.getElementById(`view-${viewName}`);
+    syncSelectLabels(activePanel);
+    function enterView() {
+      if (state.activeView !== viewName) return;
+      window.scrollTo(0, 0);
+      if (viewName === 'landing') setupLandingScrollAnimations();
+      else if (isBoot || previousView !== viewName) {
+        window.LabSpaceMotion?.animateViewEnter?.(activePanel, isBoot ? null : previousView);
+      }
+      window.LabSpaceMotion?.syncSlidingIndicators?.(isBoot);
+    }
+    // On first load let the browser lay out the populated view before measuring
+    // it for entrance effects. ResizeObserver delivers before the first paint.
+    if (isBoot && window.ResizeObserver) {
+      const firstLayout = new ResizeObserver(() => {
+        firstLayout.disconnect();
+        enterView();
+      });
+      firstLayout.observe(activePanel);
+    } else {
+      enterView();
+    }
   }
 
   function computeDaySlots(lab, isoDate) {
@@ -2394,7 +2302,8 @@
     return { kind: 'open', cls: 'is-now-open', label: untilLabel, isOpenNow: true };
   }
 
-  function renderLanding({ animate = true } = {}) {
+  let lastLandingStatus;
+  function renderLanding({ clockTick = false } = {}) {
     const wib = getWibNow();
     const lClock = document.getElementById('landing-wib-clock');
     if (lClock) lClock.textContent = `${wib.hhmm} WIB`;
@@ -2408,6 +2317,13 @@
       const liveStatus = getLiveLabStatus(lab, slots);
       return { lab, openCount, totalSlots: slots.length, liveStatus };
     });
+
+    // Do not rebuild buttons or disturb focus when only the clock changed.
+    const status = JSON.stringify(snapItems.map(({ openCount, liveStatus }) => [openCount, liveStatus.label]));
+    if (clockTick && status === lastLandingStatus) return;
+    lastLandingStatus = status;
+    const focusedLab = document.activeElement.closest('[data-jump-lab]');
+    const focusedList = focusedLab?.closest('#hero-snapshot-list, #landing-labs-grid');
 
     const statLabs = document.getElementById('hero-stat-labs');
     const statOpen = document.getElementById('hero-stat-open');
@@ -2427,24 +2343,27 @@
     if (snapList) {
       snapList.innerHTML = snapItems
         .map(({ lab, openCount, totalSlots, liveStatus }) => {
-          const openTxt = lab.status === 'maintenance'
-            ? 'Maintenance'
-            : (isId() ? `${openCount}/${totalSlots} slot kosong` : `${openCount}/${totalSlots} slots open`);
+          const slotsText = lab.status === 'maintenance' ? ''
+            : (isId() ? ` · ${openCount}/${totalSlots} slot kosong` : ` · ${openCount}/${totalSlots} slots open`);
           return `<button type="button" class="snapshot-row" data-jump-lab="${escapeHtml(lab.kode)}">
-            <span class="snapshot-left">
-              <span class="lab-code">${escapeHtml(lab.kode)}</span>
-              <span>
+            <img class="snapshot-photo" src="${escapeHtml(assetUrl(lab.photo || 'assets/labs/j21.webp'))}" alt="" width="96" height="72">
+            <span class="snapshot-info">
+              <span class="snapshot-heading">
+                <span class="lab-code">${escapeHtml(lab.kode)}</span>
                 <span class="snapshot-title">${escapeHtml(labDisplayName(lab))}</span>
-                <span class="snapshot-sub">${escapeHtml(openTxt)} &middot; ${lab.kapasitas} PC</span>
+              </span>
+              <span class="snapshot-sub">${lab.kapasitas} PC${escapeHtml(slotsText)}</span>
+              <span class="lab-status-pill ${liveStatus.cls}">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(liveStatus.label)}</span>
               </span>
             </span>
-            <span class="lab-status-pill ${liveStatus.cls}">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>${escapeHtml(liveStatus.label)}</span>
-            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
           </button>`;
         })
         .join('');
+      document.getElementById('tour-help').dataset.intro = tr('tour_help');
+      snapList.dispatchEvent(new Event('labsupdated'));
     }
 
     const showcaseGrid = document.getElementById('landing-labs-grid');
@@ -2465,30 +2384,42 @@
             ? (isId() ? 'Tidak tersedia sementara' : 'Temporarily unavailable')
             : (isId() ? `${openCount} dari ${totalSlots} slot kosong hari ini` : `${openCount} of ${totalSlots} slots open today`);
           return `<article class="landing-lab-card">
-            <div class="landing-lab-top">
-              <div>
-                <div class="lab-title-row">
-                  <span class="lab-code">${escapeHtml(lab.kode)}</span>
-                  <h3 class="lab-name">${escapeHtml(labDisplayName(lab))}</h3>
-                </div>
-                <div class="lab-spec-tags">${tags}</div>
+            <div class="landing-lab-media">
+              <img src="${escapeHtml(assetUrl(lab.photo || 'assets/labs/j21.webp'))}" alt="${escapeHtml(`${lab.kode} ${labDisplayName(lab)}`)}" width="800" height="500" class="landing-lab-photo" decoding="async">
+              <div class="landing-lab-media-overlay">
+                <span class="lab-code">${escapeHtml(lab.kode)}</span>
+                <span class="lab-status-pill ${liveStatus.cls}" title="${escapeHtml(liveStatus.label)}">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>${escapeHtml(liveStatus.label)}</span>
+                </span>
               </div>
-              <span class="lab-status-pill ${liveStatus.cls}">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>${escapeHtml(liveStatus.label)}</span>
-              </span>
             </div>
-            <div class="landing-lab-foot">
-              <div class="landing-lab-meta">
-                <span>${escapeHtml(openTxt)}</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>${lab.kapasitas} PC</span>
+            <div class="landing-lab-body">
+              <div class="landing-lab-top">
+                <div>
+                  <div class="lab-title-row">
+                    <h3 class="lab-name">${escapeHtml(labDisplayName(lab))}</h3>
+                  </div>
+                  <div class="lab-spec-tags">${tags}</div>
+                </div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" data-jump-lab="${escapeHtml(lab.kode)}">${isId() ? 'Cek Slot' : 'Check Slots'}</button>
+              <div class="landing-lab-foot">
+                <div class="landing-lab-meta">
+                  <span>${escapeHtml(openTxt)}</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>${lab.kapasitas} PC</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-jump-lab="${escapeHtml(lab.kode)}">${isId() ? 'Cek Slot' : 'Check Slots'}</button>
+              </div>
             </div>
           </article>`;
         })
         .join('');
+    }
+    if (focusedList) {
+      const target = Array.from(focusedList.querySelectorAll('[data-jump-lab]'))
+        .find(btn => btn.dataset.jumpLab === focusedLab.dataset.jumpLab);
+      target?.focus({ preventScroll: true });
     }
   }
 
@@ -2555,7 +2486,7 @@
       .join('');
   }
 
-  function renderMonitoring({ animate = true } = {}) {
+  function renderMonitoring({ animate = true, direction = 0, subTabOnly = false } = {}) {
     const wib = getWibNow();
     const clockEl = document.getElementById('live-wib-clock');
     if (clockEl) clockEl.textContent = isId() ? `Waktu kampus: ${wib.hhmm} WIB` : `Campus time: ${wib.hhmm} WIB`;
@@ -2616,7 +2547,7 @@
       if (state.labFilter === 'maintenance' && lab.status !== 'maintenance') return false;
       if (state.labFilter === 'available' && !(lab.status === 'aktif' && labOpenSlots > 0)) return false;
       if (query) {
-        const hay = `${lab.kode} ${lab.nama} ${lab.namaId || ''} ${lab.spesifikasi}`.toLowerCase();
+        const hay = labSearchText(lab);
         if (!hay.includes(query)) return false;
       }
       return true;
@@ -2672,6 +2603,7 @@
     if (filtered.length === 0) {
       container.innerHTML = '';
       emptyBox.hidden = false;
+      if (animate) window.LabSpaceMotion?.animateTab?.(emptyBox);
       return;
     }
 
@@ -2765,7 +2697,7 @@
           return `<tr>
             <td data-label="${isId() ? 'Ruang Lab' : 'Lab Room'}">
               <div class="matrix-room-cell">
-                ${lab.photo ? `<img src="${escapeHtml(assetUrl(lab.photo))}" alt="${escapeHtml(labDisplayName(lab))}" class="matrix-thumb" loading="lazy">` : ''}
+                ${lab.photo ? `<img src="${escapeHtml(assetUrl(lab.photo))}" alt="${escapeHtml(labDisplayName(lab))}" width="112" height="76" class="matrix-thumb" loading="lazy">` : ''}
                 <div>
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="lab-code">${escapeHtml(lab.kode)}</span>
@@ -2803,6 +2735,7 @@
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>`;
+      if (animate) window.LabSpaceMotion?.animateTab?.(container, direction);
       return;
     }
 
@@ -2879,7 +2812,7 @@
     container.innerHTML = `<div class="lab-split-workspace">
       <aside class="lab-split-aside">
         <div class="lab-photo-wrap">
-          <img src="${escapeHtml(assetUrl(lab.photo || 'assets/labs/j21.webp'))}" alt="${escapeHtml(labDisplayName(lab))}" class="lab-photo-img" loading="lazy">
+          <img src="${escapeHtml(assetUrl(lab.photo || 'assets/labs/j21.webp'))}" alt="${escapeHtml(labDisplayName(lab))}" width="800" height="500" class="lab-photo-img" loading="lazy">
           <span class="lab-photo-caption">${escapeHtml(lab.lantai || 'Gedung J · Lt. 2')} &middot; ${lab.kapasitas} PC</span>
         </div>
         <div class="lab-aside-head">
@@ -2915,7 +2848,10 @@
       </div>
     </div>`;
 
-    if (animate) animateCardsWithMotion('#lab-monitoring-list .lab-split-workspace');
+    if (animate) {
+      const panel = subTabOnly ? container.querySelector('.lab-split-body') : container;
+      window.LabSpaceMotion?.animateTab?.(panel, direction);
+    }
   }
 
   function renderReservationFormContext() {
@@ -3114,7 +3050,10 @@
     document.getElementById('lstat-labs-maint').textContent = isId() ? `${maintLabs} dalam maintenance` : `${maintLabs} maintenance`;
     document.getElementById('lstat-jadwal-count').textContent = String(state.jadwalRutin.length);
 
-    document.querySelectorAll('[data-ltab]').forEach((b) => {
+    const tabs = [...document.querySelectorAll('[data-ltab]')];
+    const oldIndex = tabs.findIndex(tab => tab.classList.contains('is-active'));
+    const newIndex = tabs.findIndex(tab => tab.dataset.ltab === state.activeLaboranTab);
+    tabs.forEach((b) => {
       const active = b.dataset.ltab === state.activeLaboranTab;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -3122,6 +3061,9 @@
     document.querySelectorAll('.laboran-subpanel').forEach((p) => {
       p.classList.toggle('is-active', p.id === `lpanel-${state.activeLaboranTab}`);
     });
+    if (oldIndex !== newIndex) {
+      window.LabSpaceMotion?.animateTab?.(document.querySelector('.laboran-subpanel.is-active'), newIndex - oldIndex);
+    }
 
     document.querySelectorAll('[data-verif-filter]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.verifFilter === (state.verifFilter || 'all'));
@@ -3174,11 +3116,19 @@
                  <button type="button" class="btn btn-danger btn-sm" data-verify-res="${r.id}" data-vaction="rejected">${isId() ? 'Batalkan' : 'Revoke'}</button>`
               : `<span class="field-hint">${isId() ? 'Selesai' : 'Closed'}</span>`;
 
+          const keyStateBadge = r.status === 'approved'
+            ? (r.keyReturnedAt
+                ? `<div class="key-state-pill is-returned">${isId() ? 'Kunci Dikembalikan' : 'Key Returned'}</div>`
+                : r.checkedInAt
+                ? `<div class="key-state-pill">${isId() ? 'Kunci Diambil' : 'Key Issued'} · ${escapeHtml(r.checkedInAt)}</div>`
+                : '')
+            : '';
+
           return `<tr>
             <td data-label="${escapeHtml(tr('col_applicant'))}"><strong>${escapeHtml(r.pemohon_nama)}</strong><div class="mono field-hint">${escapeHtml(r.pemohon_nim)} · ${escapeHtml(r.kode_tiket)}</div></td>
             <td data-label="${escapeHtml(tr('col_lab_time'))}"><strong>${escapeHtml(lab ? lab.kode : '-')}</strong><div class="field-hint">${escapeHtml(formatDisplayDate(r.tanggal))}</div><div class="mono field-hint">${escapeHtml(r.jam_mulai)} - ${escapeHtml(r.jam_selesai)}</div></td>
             <td data-label="${escapeHtml(tr('col_purpose_members'))}">${escapeHtml(r.keperluan)}<div class="field-hint">${escapeHtml(r.anggota)}</div></td>
-            <td data-label="${escapeHtml(tr('col_status'))}">${statusBadgeHtml(r.status)}</td>
+            <td data-label="${escapeHtml(tr('col_status'))}">${statusBadgeHtml(r.status)}${keyStateBadge}</td>
             <td data-label="${escapeHtml(tr('col_tech_action'))}"><div class="action-group">${btns}</div></td>
           </tr>`;
         })
@@ -3350,16 +3300,18 @@
       state.labs.forEach((lab) => {
         if (lab.status === 'maintenance') return;
         if (lab.kapasitas < minPc) return;
-        const hay = `${lab.kode} ${labDisplayName(lab)} ${lab.spesifikasi}`.toLowerCase();
+        const hay = labSearchText(lab);
         if (kw && !hay.includes(kw)) return;
 
-        const slots = computeDaySlots(lab, targetDate);
+        // Durations are hours, while the schedule board displays two-hour cells.
         const blocks = [];
-        for (let i = 0; i <= slots.length - dur; i += 1) {
-          const slice = slots.slice(i, i + dur);
-          if (slice.every((s) => s.kind === 'open')) {
-            blocks.push({ start: slice[0].start, end: slice[slice.length - 1].end });
-          }
+        for (let i = 0; i + dur < TIME_OPTIONS.length; i += 1) {
+          const start = TIME_OPTIONS[i];
+          const end = TIME_OPTIONS[i + dur];
+          const result = checkReservationConflict({
+            labId: lab.id, tanggal: targetDate, jamMulai: start, jamSelesai: end, peserta: minPc
+          });
+          if (result.ok) blocks.push({ start, end });
         }
         if (blocks.length > 0) cards.push({ lab, blocks });
       });
@@ -3407,16 +3359,17 @@
     if (grid) {
       grid.innerHTML = state.labs
         .map((lab) => {
-          const liveStatus = getLiveLabStatus(lab);
+          const slots = computeDaySlots(lab, getWibNow().isoDate);
+          const liveStatus = getLiveLabStatus(lab, slots);
           const openCount = lab.status === 'maintenance'
             ? 0
-            : computeDaySlots(lab, getWibNow().isoDate).filter((s) => s.kind === 'open').length;
+            : slots.filter((s) => s.kind === 'open').length;
           const sd = lab.specsDetail || {};
           const detailSpecLine = sd.cpu
             ? `${sd.cpu} &middot; ${sd.ram} &middot; ${sd.gpu} &middot; ${sd.os}`
             : lab.spesifikasi;
           return `<article class="student-lab-card">
-            ${lab.photo ? `<img src="${escapeHtml(assetUrl(lab.photo))}" alt="${escapeHtml(labDisplayName(lab))}" class="student-lab-photo" loading="lazy">` : ''}
+            ${lab.photo ? `<img src="${escapeHtml(assetUrl(lab.photo))}" alt="${escapeHtml(labDisplayName(lab))}" width="800" height="450" class="student-lab-photo" loading="lazy">` : ''}
             <div class="student-lab-head">
               <div>
                 <span class="lab-code">${escapeHtml(lab.kode)}</span>
@@ -3454,7 +3407,7 @@
         .map((j) => {
           const lab = state.labs.find((l) => l.id === j.lab_id);
           return `<tr>
-            <td data-label="${escapeHtml(tr('col_day'))}">${escapeHtml(dayName(j.hari))}</td>
+            <td data-label="${escapeHtml(tr('col_day'))}">${escapeHtml(DAY_NAMES_BY_LANG[state.lang][j.hari])}</td>
             <td class="mono" data-label="${escapeHtml(tr('col_time'))}">${j.jam_mulai} - ${j.jam_selesai}</td>
             <td data-label="${escapeHtml(tr('col_lab'))}"><span class="lab-code">${escapeHtml(lab ? lab.kode : '-')}</span></td>
             <td data-label="${escapeHtml(tr('col_course'))}"><strong>${escapeHtml(j.mata_kuliah)}</strong> (${escapeHtml(j.kelas)})</td>
@@ -3463,6 +3416,32 @@
         })
         .join('');
     }
+  }
+
+  function ticketPayload(r, lab) {
+    return `LABSPACE TI UMS | ${r.kode_tiket} | ${lab ? lab.kode : 'LAB'} | ${r.tanggal} ${r.jam_mulai}-${r.jam_selesai} | ${r.pemohon_nim}`;
+  }
+
+  // Pick-up can precede the start on the booking date. Return stays available after the session.
+  function ticketState(r) {
+    if (r.keyReturnedAt) return 'returned';
+    if (r.checkedInAt) return 'issued';
+    if (r.status !== 'approved') return r.status;
+    const now = getWibNow();
+    if (r.tanggal > now.isoDate) return 'upcoming';
+    if (r.tanggal < now.isoDate || timeToMin(r.jam_selesai) <= now.minutes) return 'expired';
+    return 'ready';
+  }
+
+  function ticketLabel(r) {
+    const labels = {
+      returned: isId() ? 'Kunci dikembalikan' : 'Key returned',
+      issued: isId() ? 'Kunci diambil' : 'Key issued',
+      upcoming: isId() ? 'Menunggu tanggal reservasi' : 'Awaiting reservation date',
+      expired: isId() ? 'Sesi berakhir' : 'Session ended',
+      ready: isId() ? 'Siap Scan' : 'Ready to Scan'
+    };
+    return labels[ticketState(r)] || r.status;
   }
 
   function renderTicketWallet() {
@@ -3488,14 +3467,14 @@
     grid.innerHTML = approved
       .map((r) => {
         const lab = state.labs.find((l) => l.id === r.lab_id);
-        const qrPayload = `LABSPACE TI UMS | ${r.kode_tiket} | ${lab ? lab.kode : 'LAB'} | ${r.tanggal} ${r.jam_mulai}-${r.jam_selesai} | ${r.pemohon_nim}`;
+        const qrPayload = ticketPayload(r, lab);
         return `<article class="ticket-wallet-card">
           <div class="ticket-wallet-head">
             <div>
               <span class="mono" style="font-weight:700;font-size:0.85rem;">${escapeHtml(r.kode_tiket)}</span>
               <h3 style="margin:4px 0 0;font-size:1rem;">${escapeHtml(lab ? `${lab.kode} - ${labDisplayName(lab)}` : 'Lab')}</h3>
             </div>
-            <span class="status-badge status-approved">${isId() ? 'Siap Scan' : 'Ready to Scan'}</span>
+            <span class="status-badge status-approved">${escapeHtml(ticketLabel(r))}</span>
           </div>
           <div class="ticket-wallet-body">
             <div class="ticket-wallet-qr">${generateQrSvg(qrPayload)}</div>
@@ -3506,8 +3485,11 @@
             </div>
           </div>
           <div class="ticket-wallet-foot">
-            <span class="field-hint">${isId() ? 'Tunjukkan QR + KTM di Lt. 2 Gedung J' : 'Show QR + KTM at Floor 2 Building J'}</span>
-            <button type="button" class="btn btn-primary btn-sm" data-view-ticket="${r.id}">${isId() ? 'Lihat / Cetak PDF' : 'View / Print PDF'}</button>
+            <span class="field-hint">${r.keyReturnedAt ? (isId() ? 'Sesi selesai · Kunci kembali' : 'Session complete · Key returned') : r.checkedInAt ? (isId() ? `Kunci aktif (${escapeHtml(r.checkedInAt)})` : `Key issued (${escapeHtml(r.checkedInAt)})`) : (isId() ? 'Tunjukkan QR + KTM di Lt. 2 Gedung J' : 'Show QR + KTM at Floor 2 Building J')}</span>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" data-download-ics="${r.id}">${isId() ? 'Kalender .ics' : 'Calendar .ics'}</button>
+              <button type="button" class="btn btn-primary btn-sm" data-view-ticket="${r.id}">${isId() ? 'Lihat / Cetak PDF' : 'View / Print PDF'}</button>
+            </div>
           </div>
         </article>`;
       })
@@ -3534,23 +3516,8 @@
         return `<svg width="112" height="112" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scannable QR ${escapeHtml(qrPayload)}"><rect width="100%" height="100%" fill="#ffffff"/>${rects}</svg>`;
       } catch {}
     }
-    const size = 21;
-    let hash = 2166136261;
-    for (let i = 0; i < qrPayload.length; i += 1) {
-      hash ^= qrPayload.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    let cells = '';
-    for (let r = 0; r < size; r += 1) {
-      for (let c = 0; c < size; c += 1) {
-        const isFinder = (r < 5 && c < 5) || (r < 5 && c >= size - 5) || (r >= size - 5 && c < 5);
-        const val = ((hash >>> ((r * size + c) % 24)) ^ (r * 7 + c * 13)) & 1;
-        if (isFinder || val === 1) {
-          cells += `<rect x="${c * 4}" y="${r * 4}" width="4" height="4" fill="#141821"/>`;
-        }
-      }
-    }
-    return `<svg width="104" height="104" viewBox="0 0 ${size * 4} ${size * 4}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verification code ${escapeHtml(qrPayload)}"><rect width="100%" height="100%" fill="#ffffff"/>${cells}</svg>`;
+    // A text code can be verified manually when the QR encoder is unavailable.
+    return `<span class="mono">${escapeHtml(qrPayload.split('|')[1].trim())}</span>`;
   }
 
   function buildAiSupportReply(questionText) {
@@ -3558,24 +3525,29 @@
     const wib = getWibNow();
     const today = wib.isoDate;
     const user = currentUser();
-    const idStatus = (st) => ({ pending: 'Menunggu Verifikasi', approved: 'Disetujui', rejected: 'Ditolak', cancelled: 'Dibatalkan' }[st] || st);
-    const idLabName = (l) => (l && (l.nama_id || l.nama_en)) || 'Lab Komputer';
+    const localize = (id, en) => isId() ? id : en;
+    const displayStatus = (st) => ({
+      pending: localize('Menunggu Verifikasi', 'Pending verification'),
+      approved: localize('Disetujui', 'Approved'),
+      rejected: localize('Ditolak', 'Rejected'),
+      cancelled: localize('Dibatalkan', 'Cancelled')
+    }[st] || st);
 
     const specificLab = state.labs.find((l) => q.includes(l.kode.toLowerCase()) || q.includes(l.kode.toLowerCase().replace(/\./g, '')));
     if (specificLab) {
       if (specificLab.status === 'maintenance') {
         return {
-          text: `**${specificLab.kode} (${idLabName(specificLab)})** sedang dalam status **Maintenance** (${specificLab.kapasitas} PC).\n• Spesifikasi: ${specificLab.spesifikasi}`,
-          actions: [{ label: 'Cek Lab Lain', nav: 'monitoring' }]
+          text: localize(`**${specificLab.kode} (${labDisplayName(specificLab)})** sedang dalam status **Maintenance** (${specificLab.kapasitas} PC).\n• Spesifikasi: ${specificLab.spesifikasi}`, `**${specificLab.kode} (${labDisplayName(specificLab)})** is under **maintenance** (${specificLab.kapasitas} PCs).\n• Specifications: ${specificLab.spesifikasi}`),
+          actions: [{ label: localize('Cek Lab Lain', 'Check other labs'), nav: 'monitoring' }]
         };
       }
       const openSlots = computeDaySlots(specificLab, today).filter((s) => s.kind === 'open');
-      const slotList = openSlots.length > 0 ? openSlots.map((s) => `${s.start}-${s.end}`).join(', ') : 'Penuh hari ini';
+      const slotList = openSlots.length > 0 ? openSlots.map((s) => `${s.start}-${s.end}`).join(', ') : localize('Penuh hari ini', 'Full today');
       return {
-        text: `**${specificLab.kode} (${idLabName(specificLab)})** · Kapasitas ${specificLab.kapasitas} PC\n• Spesifikasi: ${specificLab.spesifikasi}\n• Slot kosong hari ini: ${slotList}`,
+        text: localize(`**${specificLab.kode} (${labDisplayName(specificLab)})** · Kapasitas ${specificLab.kapasitas} PC\n• Spesifikasi: ${specificLab.spesifikasi}\n• Slot kosong hari ini: ${slotList}`, `**${specificLab.kode} (${labDisplayName(specificLab)})** · Capacity ${specificLab.kapasitas} PCs\n• Specifications: ${specificLab.spesifikasi}\n• Open slots today: ${slotList}`),
         actions: [
-          { label: 'Lihat Jadwal', nav: 'monitoring' },
-          { label: 'Booking Lab Ini', nav: 'reservasi', labId: specificLab.id }
+          { label: localize('Lihat Jadwal', 'View schedule'), nav: 'monitoring' },
+          { label: localize('Booking Lab Ini', 'Book this lab'), nav: 'reservasi', labId: specificLab.id }
         ]
       };
     }
@@ -3583,24 +3555,24 @@
     if (q.includes('status') || q.includes('booking saya') || q.includes('reservasi saya') || q.includes('my booking')) {
       if (!user) {
         return {
-          text: 'Silakan **Masuk** menggunakan akun mahasiswa terlebih dahulu untuk mengecek status reservasi dan E-Tiket QR Anda.',
-          actions: [{ label: 'Masuk Akun', auth: 'login' }]
+          text: localize('Silakan **Masuk** menggunakan akun mahasiswa terlebih dahulu untuk mengecek status reservasi dan E-Tiket QR Anda.', 'Please **sign in** with your student account to check your bookings and QR tickets.'),
+          actions: [{ label: localize('Masuk Akun', 'Sign in'), auth: 'login' }]
         };
       }
       const mine = state.reservasis.filter((r) => r.user_id === user.id || r.pemohon_nim === user.nim);
       if (mine.length === 0) {
         return {
-          text: `Halo **${user.name}**, Anda belum memiliki pengajuan reservasi lab saat ini.`,
-          actions: [{ label: 'Ajukan Reservasi', nav: 'reservasi' }]
+          text: localize(`Halo **${user.name}**, Anda belum memiliki pengajuan reservasi lab saat ini.`, `Hello **${user.name}**, you do not have any bookings yet.`),
+          actions: [{ label: localize('Ajukan Reservasi', 'Book a lab'), nav: 'reservasi' }]
         };
       }
       const rows = mine.slice(0, 4).map((r) => {
         const l = state.labs.find((x) => x.id === r.lab_id);
-        return `• **${r.kode_tiket}** (${l ? l.kode : 'Lab'}, ${r.tanggal} ${r.jam_mulai}-${r.jam_selesai}) -> **${idStatus(r.status)}**`;
+        return `• **${r.kode_tiket}** (${l ? l.kode : 'Lab'}, ${r.tanggal} ${r.jam_mulai}-${r.jam_selesai}) -> **${displayStatus(r.status)}**`;
       });
       return {
-        text: `Ringkasan reservasi **${user.name}**:\n` + rows.join('\n'),
-        actions: [{ label: 'Buka Reservasi Saya', nav: 'riwayat' }]
+        text: localize(`Ringkasan reservasi **${user.name}**:\n`, `Bookings for **${user.name}**:\n`) + rows.join('\n'),
+        actions: [{ label: localize('Buka Reservasi Saya', 'My bookings'), nav: 'riwayat' }]
       };
     }
 
@@ -3609,8 +3581,8 @@
       const todayPrak = state.jadwalRutin.filter((j) => Number(j.hari) === dayIdx);
       if (todayPrak.length === 0) {
         return {
-          text: `Hari ini (${formatDisplayDate(today)}) tidak ada jadwal praktikum rutin di Gedung J.`,
-          actions: [{ label: 'Cek Ketersediaan', nav: 'monitoring' }]
+          text: localize(`Hari ini (${formatDisplayDate(today)}) tidak ada jadwal praktikum rutin di Gedung J.`, `There are no regular practical classes in Building J today (${formatDisplayDate(today)}).`),
+          actions: [{ label: localize('Cek Ketersediaan', 'Check availability'), nav: 'monitoring' }]
         };
       }
       const list = todayPrak.map((j) => {
@@ -3618,29 +3590,29 @@
         return `• **${l ? l.kode : 'Lab'}** (${j.jam_mulai}-${j.jam_selesai}): ${j.mata_kuliah} (${j.kelas})`;
       }).join('\n');
       return {
-        text: `Jadwal praktikum hari ini (${formatDisplayDate(today)}):\n` + list,
-        actions: [{ label: 'Lihat Papan Jadwal', nav: 'monitoring' }]
+        text: localize(`Jadwal praktikum hari ini (${formatDisplayDate(today)}):\n`, `Practical classes today (${formatDisplayDate(today)}):\n`) + list,
+        actions: [{ label: localize('Lihat Papan Jadwal', 'View schedule'), nav: 'monitoring' }]
       };
     }
 
     if (q.includes('kosong') || q.includes('free') || q.includes('open') || q.includes('tersedia') || q.includes('available') || q.includes('hari ini') || q.includes('today')) {
       if (getDayIndex(today) === 0) {
         return {
-          text: 'Hari ini hari **Minggu**. Layanan Laboratorium TI Gedung J buka **Senin - Sabtu pukul 07:00 - 21:00 WIB**.',
-          actions: [{ label: 'Lihat Jadwal Besok', nav: 'monitoring' }]
+          text: localize('Hari ini hari **Minggu**. Layanan Laboratorium TI Gedung J buka **Senin - Sabtu pukul 07:00 - 21:00 WIB**.', 'Today is **Sunday**. Building J labs open **Monday to Saturday from 07:00 to 21:00 WIB**.'),
+          actions: [{ label: localize('Lihat Jadwal Besok', 'View tomorrow’s schedule'), nav: 'monitoring' }]
         };
       }
       const lines = state.labs.map((l) => {
-        if (l.status === 'maintenance') return `• **${l.kode}** (${idLabName(l)}): Maintenance`;
+        if (l.status === 'maintenance') return `• **${l.kode}** (${labDisplayName(l)}): Maintenance`;
         const openSlots = computeDaySlots(l, today).filter((s) => s.kind === 'open');
-        const rangeTxt = openSlots.length > 0 ? openSlots.map((s) => s.start).slice(0, 4).join(', ') : 'Penuh';
-        return `• **${l.kode}** (${l.kapasitas} PC): **${openSlots.length}/7** slot kosong (${rangeTxt}${openSlots.length > 4 ? '...' : ''})`;
+        const rangeTxt = openSlots.length > 0 ? openSlots.map((s) => s.start).slice(0, 4).join(', ') : localize('Penuh', 'Full');
+        return `• **${l.kode}** (${l.kapasitas} PC): **${openSlots.length}/7** ${localize('slot kosong', 'open slots')} (${rangeTxt}${openSlots.length > 4 ? '...' : ''})`;
       });
       return {
-        text: `Status lab hari ini (**${formatDisplayDate(today)}**, ${wib.hhmm} WIB):\n` + lines.join('\n'),
+        text: localize(`Status lab hari ini (**${formatDisplayDate(today)}**, ${wib.hhmm} WIB):\n`, `Lab availability today (**${formatDisplayDate(today)}**, ${wib.hhmm} WIB):\n`) + lines.join('\n'),
         actions: [
-          { label: 'Lihat Jadwal Lengkap', nav: 'monitoring' },
-          { label: 'Ajukan Reservasi', nav: 'reservasi' }
+          { label: localize('Lihat Jadwal Lengkap', 'View full schedule'), nav: 'monitoring' },
+          { label: localize('Ajukan Reservasi', 'Book a lab'), nav: 'reservasi' }
         ]
       };
     }
@@ -3648,24 +3620,24 @@
     if (q.includes('spec') || q.includes('spesifikasi') || q.includes('spek') || q.includes('pc') || q.includes('ram') || q.includes('software')) {
       const specs = state.labs.map((l) => `• **${l.kode}** (${l.kapasitas} PC): ${l.spesifikasi}`).join('\n');
       return {
-        text: '**Daftar spesifikasi PC & software Gedung J:**\n' + specs,
-        actions: [{ label: 'Ajukan Reservasi', nav: 'reservasi' }]
+        text: localize('**Daftar spesifikasi PC & software Gedung J:**\n', '**Building J PC and software specifications:**\n') + specs,
+        actions: [{ label: localize('Ajukan Reservasi', 'Book a lab'), nav: 'reservasi' }]
       };
     }
 
     if (q.includes('tiket') || q.includes('ticket') || q.includes('kunci') || q.includes('key') || q.includes('pdf') || q.includes('qr')) {
       return {
-        text: '**Alur cetak E-Tiket & ambil kunci:**\n1. Pastikan status pengajuan di **Reservasi Saya** sudah **Disetujui**.\n2. Klik **Lihat E-Tiket / PDF** untuk melihat QR scannable & simpan PDF.\n3. Tunjukkan QR E-Tiket + **KTM asli** di Ruang Teknisi Lt. 2 Gedung J.',
-        actions: [{ label: 'Buka Reservasi Saya', nav: 'riwayat' }]
+        text: localize('**Alur cetak E-Tiket & ambil kunci:**\n1. Pastikan status pengajuan di **Reservasi Saya** sudah **Disetujui**.\n2. Klik **Lihat E-Tiket / PDF** untuk melihat QR scannable & simpan PDF.\n3. Tunjukkan QR E-Tiket + **KTM asli** di Ruang Teknisi Lt. 2 Gedung J.', '**Print your ticket and collect the key:**\n1. Check for **Approved** in **My bookings**.\n2. Open **E-Ticket / PDF** for your QR code and save the PDF.\n3. Show the ticket and your **original student ID** to the technicians on Floor 2 of Building J.'),
+        actions: [{ label: localize('Buka Reservasi Saya', 'My bookings'), nav: 'riwayat' }]
       };
     }
 
     if (q.includes('bentrok') || q.includes('clash') || q.includes('ditolak') || q.includes('reject') || q.includes('cara') || q.includes('book') || q.includes('reservasi')) {
       return {
-        text: '**Aturan Anti-Bentrok & Pengajuan Lab:**\n• Tutup hari Minggu & saat status **Maintenance**.\n• Sistem otomatis menolak jika bentrok jadwal praktikum atau booking aktif.\n• Jumlah peserta tidak boleh melebihi kapasitas PC ruangan.\n• Klik slot hijau pada **Ketersediaan Lab** untuk langsung mengisi formulir.',
+        text: localize('**Aturan Anti-Bentrok & Pengajuan Lab:**\n• Tutup hari Minggu & saat status **Maintenance**.\n• Sistem otomatis menolak jika bentrok jadwal praktikum atau booking aktif.\n• Jumlah peserta tidak boleh melebihi kapasitas PC ruangan.\n• Klik slot hijau pada **Ketersediaan Lab** untuk langsung mengisi formulir.', '**Booking rules:**\n• Labs close on Sundays and during maintenance.\n• Bookings cannot overlap with classes or active reservations.\n• The group size must fit the room’s PC capacity.\n• Select an open slot in **Lab Availability** to fill out the form.'),
         actions: [
-          { label: 'Cek Slot Kosong', nav: 'monitoring' },
-          { label: 'Chat CS Laboran', mode: 'cs' }
+          { label: localize('Cek Slot Kosong', 'Find open slots'), nav: 'monitoring' },
+          { label: localize('Chat CS Laboran', 'Chat with lab staff'), mode: 'cs' }
         ]
       };
     }
@@ -3673,10 +3645,10 @@
     const activeCount = state.labs.filter((l) => l.status !== 'maintenance').length;
     const openTodayTotal = state.labs.reduce((acc, l) => acc + (l.status === 'maintenance' ? 0 : computeDaySlots(l, today).filter((s) => s.kind === 'open').length), 0);
     return {
-      text: `Halo${user ? ` **${user.name}**` : ''}! Saat ini **${activeCount}/${state.labs.length} lab aktif** dengan **${openTodayTotal} slot kosong** hari ini.\n\nCoba ketik kode lab (misal **J.2.1**), tanya **jadwal praktikum**, **status booking saya**, atau pilih topik cepat di atas!`,
+      text: localize(`Halo${user ? ` **${user.name}**` : ''}! Saat ini **${activeCount}/${state.labs.length} lab aktif** dengan **${openTodayTotal} slot kosong** hari ini.\n\nCoba ketik kode lab (misal **J.2.1**), tanya **jadwal praktikum**, **status booking saya**, atau pilih topik cepat di atas!`, `Hello${user ? ` **${user.name}**` : ''}! **${activeCount}/${state.labs.length} labs** are active, with **${openTodayTotal} open slots** today.\n\nEnter a room code such as **J.2.1**, ask about the **practicum schedule** or **my booking status**, or choose a topic above.`),
       actions: [
-        { label: 'Lihat Jadwal Lab', nav: 'monitoring' },
-        { label: 'Chat CS Laboran', mode: 'cs' }
+        { label: localize('Lihat Jadwal Lab', 'View lab schedule'), nav: 'monitoring' },
+        { label: localize('Chat CS Laboran', 'Chat with lab staff'), mode: 'cs' }
       ]
     };
   }
@@ -3711,7 +3683,7 @@
     }
     if (wSub) {
       wSub.textContent = mode === 'ai'
-        ? 'Asisten Cerdas · Gedung J'
+        ? (isId() ? 'Asisten Cerdas · Gedung J' : 'Virtual assistant · Building J')
         : (isId() ? 'Senin - Sabtu, 07:30 - 17:00 WIB' : 'Mon - Sat, 07:30 - 17:00 WIB');
     }
     if (clearBtn) clearBtn.hidden = mode !== 'ai';
@@ -3719,20 +3691,25 @@
     const csCount = state.csMessages.length;
     const csBadge = document.getElementById('support-cs-count');
     if (csBadge) csBadge.textContent = String(csCount);
-    const fabBadge = document.getElementById('support-fab-badge');
+    const supportBadge = document.getElementById('support-fab-badge');
     const studentCount = state.csMessages.filter((m) => m.role === 'student').length;
-    if (fabBadge) {
-      fabBadge.textContent = String(studentCount);
-      fabBadge.hidden = !staffMode || studentCount === 0;
+    if (supportBadge) {
+      supportBadge.textContent = String(studentCount);
+      supportBadge.hidden = !staffMode || studentCount === 0;
     }
 
     const promptsBox = document.getElementById('ai-quick-prompts');
     if (promptsBox) {
-      const prompts = [
+      const prompts = isId() ? [
         'Lab mana yang kosong hari ini?',
         'Spesifikasi PC setiap lab',
         'Cara cetak E-Tiket & ambil kunci',
         'Cek J.2.1'
+      ] : [
+        'Which labs are open today?',
+        'PC specifications by lab',
+        'How to print a ticket and collect a key',
+        'Check J.2.1'
       ];
       promptsBox.innerHTML = prompts
         .map((p) => `<button type="button" class="support-prompt-chip" data-ai-prompt="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
@@ -3769,7 +3746,7 @@
         ? `<div class="chat-bubble is-bot chat-typing" aria-label="Typing"><span></span><span></span><span></span></div>`
         : '';
       aiStream.innerHTML = msgs.map(renderBubble).join('') + typingHtml;
-      aiStream.scrollTop = aiStream.scrollHeight;
+      if (!document.getElementById('support-widget').hidden) aiStream.scrollTop = aiStream.scrollHeight;
     }
 
     const user = currentUser();
@@ -3801,8 +3778,12 @@
           </div>`
         )
         .join('');
-      csStream.scrollTop = csStream.scrollHeight;
+      if (!document.getElementById('support-widget').hidden) csStream.scrollTop = csStream.scrollHeight;
     }
+  }
+
+  function syncSelectLabels(root) {
+    root.querySelectorAll('select.is-enhanced').forEach((sel) => sel.dispatchEvent(new Event('sync-label')));
   }
 
   function openModal(modalId, triggerEl = null) {
@@ -3810,6 +3791,7 @@
     const modal = document.getElementById(modalId);
     const body = modal.querySelector('.modal-body');
     if (body) body.scrollTop = 0;
+    syncSelectLabels(modal);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     if (lenisInstance) lenisInstance.stop();
@@ -3820,6 +3802,7 @@
   function closeModal(modalId) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
+    if (modal.contains(document.activeElement)) document.activeElement.blur();
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     if (lenisInstance && !document.querySelector('.modal-backdrop.is-open') && !document.getElementById('mobile-drawer').classList.contains('is-open')) {
@@ -3830,8 +3813,50 @@
     }
   }
 
+  let activePermitId = null;
   let activePermitCode = '';
   let activePermitFileSlug = '';
+
+  function downloadReservationIcs(resId) {
+    const r = state.reservasis.find((item) => item.id === Number(resId));
+    if (!r) return;
+    const lab = state.labs.find((l) => l.id === r.lab_id);
+    const dtDate = String(r.tanggal || '').replace(/-/g, '');
+    const startCompact = `${dtDate}T${String(r.jam_mulai || '07:00').replace(':', '')}00`;
+    const endCompact = `${dtDate}T${String(r.jam_selesai || '09:00').replace(':', '')}00`;
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const escIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    const summary = `[LabSpace TI] ${lab ? lab.kode : 'Lab'} - ${r.keperluan}`;
+    const location = `${lab ? `${lab.kode} (${labDisplayName(lab)})` : 'Lab TI'}, Gedung J Lt. 2 FKI UMS, Kartasura`;
+    const desc = `Ticket: ${r.kode_tiket}\\nPIC: ${r.pemohon_nama} (${r.pemohon_nim})\\nParticipants: ${r.peserta}\\nNote: Bring UMS KTM to Floor 2 Technician Room.`;
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//LabSpace TI UMS//Lab Reservation//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:${r.kode_tiket}@labspaceti.web.id`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART;TZID=Asia/Jakarta:${startCompact}`,
+      `DTEND;TZID=Asia/Jakarta:${endCompact}`,
+      `SUMMARY:${escIcs(summary)}`,
+      `LOCATION:${escIcs(location)}`,
+      `DESCRIPTION:${desc}`,
+      'STATUS:CONFIRMED',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `LabSpace_${r.kode_tiket}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showGlobalFeedback(isId() ? `Undangan kalender ${r.kode_tiket}.ics berhasil diunduh.` : `Calendar invite ${r.kode_tiket}.ics downloaded.`);
+  }
 
   function openPermitModal(resId, triggerEl) {
     const r = state.reservasis.find((item) => item.id === Number(resId));
@@ -3842,6 +3867,7 @@
     const area = document.getElementById('permit-print-area');
     const permitNo = `SI-FKI/${r.kode_tiket.replace('LS-', '')}`;
     const idMode = isId();
+    activePermitId = r.id;
     activePermitCode = r.kode_tiket;
     activePermitFileSlug = `LabSpace_Permit_${r.kode_tiket}_${r.pemohon_nim}`;
     const noteText = r.catatan_laboran || (idMode
@@ -3869,7 +3895,7 @@
         <div class="permit-code-box">
           <span class="permit-code-label">${idMode ? 'Kode Tiket Resmi' : 'Official Ticket Code'}</span>
           <strong class="mono permit-code-val">${escapeHtml(r.kode_tiket)}</strong>
-          <span class="permit-status-pill">${idMode ? 'DISETUJUI &middot; SIAP AMBIL KUNCI' : 'APPROVED &middot; KEY READY'}</span>
+          <span class="permit-status-pill">${r.keyReturnedAt ? (idMode ? 'SELESAI &middot; KUNCI KEMBALI' : 'COMPLETED &middot; KEY RETURNED') : r.checkedInAt ? (idMode ? `CHECK-IN &middot; KUNCI DIBERIKAN (${escapeHtml(r.checkedInAt)})` : `CHECKED IN &middot; KEY ISSUED (${escapeHtml(r.checkedInAt)})`) : ticketState(r) !== 'ready' ? escapeHtml(ticketLabel(r).toUpperCase()) : (idMode ? 'DISETUJUI &middot; SIAP AMBIL KUNCI' : 'APPROVED &middot; KEY READY')}</span>
         </div>
       </div>
 
@@ -3903,7 +3929,7 @@
         </dl>
 
         <aside class="permit-qr-card">
-          ${generateQrSvg(`LABSPACE TI UMS | ${r.kode_tiket} | ${lab ? lab.kode : 'LAB'} | ${r.tanggal} ${r.jam_mulai}-${r.jam_selesai} | ${r.pemohon_nim}`, 112)}
+          ${generateQrSvg(ticketPayload(r, lab), 112)}
           <span class="permit-qr-code mono">${escapeHtml(r.kode_tiket)}</span>
           <span class="permit-qr-hint">${idMode ? 'Scan di Meja Teknisi Lt. 2 Gedung J' : 'Scan at Floor 2 Technician Desk'}</span>
           <span class="permit-qr-hash mono">VERIFIED &middot; FKI UMS</span>
@@ -4085,6 +4111,94 @@
     document.getElementById('form-login').addEventListener('input', () => {
       document.getElementById('login-error').hidden = true;
     });
+
+    let forgotResetState = null;
+    const forgotBtn = document.getElementById('btn-open-forgot-pw');
+    const forgotForm = document.getElementById('form-forgot-pw');
+    if (forgotBtn && forgotForm) {
+      forgotBtn.addEventListener('click', (e) => {
+        forgotResetState = null;
+        forgotForm.reset();
+        const curIdent = document.getElementById('login-identity').value.trim();
+        if (curIdent) document.getElementById('forgot-identity').value = curIdent;
+        document.getElementById('forgot-alert').hidden = true;
+        document.getElementById('forgot-otp-banner').hidden = true;
+        document.getElementById('forgot-step-2').hidden = true;
+        document.getElementById('forgot-identity').disabled = false;
+        document.getElementById('btn-forgot-submit').textContent = tr('btn_send_otp');
+        openModal('modal-forgot-pw', e.currentTarget);
+      });
+
+      forgotForm.addEventListener('input', () => {
+        document.getElementById('forgot-alert').hidden = true;
+      });
+
+      forgotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const alertEl = document.getElementById('forgot-alert');
+        const bannerEl = document.getElementById('forgot-otp-banner');
+        const step2 = document.getElementById('forgot-step-2');
+        const identInput = document.getElementById('forgot-identity');
+        const submitBtn = document.getElementById('btn-forgot-submit');
+
+        const showForgotErr = (msg) => {
+          alertEl.textContent = msg;
+          alertEl.hidden = false;
+        };
+
+        if (!forgotResetState) {
+          const ident = identInput.value.trim().toLowerCase();
+          const u = state.users.find(
+            (item) => item.email.toLowerCase() === ident || item.nim.toLowerCase() === ident
+          );
+          if (!u) {
+            showForgotErr(isId() ? 'Email UMS atau NIM tidak terdaftar.' : 'No account found with that UMS email or NIM.');
+            return;
+          }
+          const code = String(Math.floor(100000 + Math.random() * 900000));
+          forgotResetState = { userId: u.id, code };
+          identInput.disabled = true;
+          step2.hidden = false;
+          bannerEl.textContent = isId()
+            ? `Simulasi OTP UMS terkirim ke ${u.email}. Kode reset Anda: ${code}`
+            : `Simulated UMS OTP sent to ${u.email}. Your reset code: ${code}`;
+          bannerEl.hidden = false;
+          submitBtn.textContent = tr('btn_reset_pw');
+          const otpEl = document.getElementById('forgot-otp');
+          if (otpEl) otpEl.focus();
+          return;
+        }
+
+        const otpVal = document.getElementById('forgot-otp').value.trim();
+        const newPass = document.getElementById('forgot-new-pass').value;
+        const confirmPass = document.getElementById('forgot-confirm-pass').value;
+
+        if (otpVal !== forgotResetState.code) {
+          showForgotErr(isId() ? 'Kode verifikasi 6 digit tidak sesuai.' : '6-digit verification code does not match.');
+          return;
+        }
+        if (newPass.length < 6) {
+          showForgotErr(isId() ? 'Kata sandi baru minimal 6 karakter.' : 'New password must be at least 6 characters.');
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showForgotErr(isId() ? 'Konfirmasi kata sandi baru tidak cocok.' : 'New password confirmation does not match.');
+          return;
+        }
+
+        const u = state.users.find((item) => item.id === forgotResetState.userId);
+        if (!u) return;
+        u.password = newPass;
+        saveState();
+        document.getElementById('login-identity').value = u.email;
+        document.getElementById('login-password').value = '';
+        forgotResetState = null;
+        closeModal('modal-forgot-pw');
+        showGlobalFeedback(
+          isId() ? `Kata sandi untuk ${u.nim} berhasil diperbarui. Silakan masuk.` : `Password updated for ${u.nim}. Please sign in.`
+        );
+      });
+    }
     document.getElementById('form-register').addEventListener('input', () => {
       document.getElementById('register-error').hidden = true;
     });
@@ -4268,7 +4382,7 @@
         } else {
           const myList = state.reservasis.filter((r) => r.user_id === u.id || r.pemohon_nim === u.nim);
           const activeMine = myList.filter((r) => r.status === 'pending' || r.status === 'approved').length;
-          const approvedMine = myList.filter((r) => r.status === 'approved').length;
+          const approvedMine = myList.filter((r) => ticketState(r) === 'ready').length;
           st1Val.textContent = String(activeMine);
           st1Lbl.textContent = isId() ? 'Aktif' : 'Active';
           st2Val.textContent = String(approvedMine);
@@ -4566,7 +4680,7 @@
         sub: `${l.kapasitas} PC`,
         view: 'monitoring',
         labCode: l.kode,
-        searchBlob: `${l.kode} ${l.nama_id} ${l.nama_en} ${l.spesifikasi}`.toLowerCase()
+        searchBlob: labSearchText(l)
       }));
       const curU = currentUser();
       const bookingItems = (role === 'laboran'
@@ -4651,15 +4765,27 @@
     }
     document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
     document.getElementById('drawer-scrim').addEventListener('click', closeDrawer);
+    document.getElementById('mobile-drawer').addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const buttons = Array.from(e.currentTarget.querySelectorAll('button:enabled'))
+        .filter(button => button.getClientRects().length);
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if (e.target === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    });
 
     const triggerDateReload = (newDate) => {
+      const direction = newDate.localeCompare(state.selectedDate);
       state.selectedDate = newDate;
       saveState();
       const loader = document.getElementById('monitoring-loading');
       loader.classList.add('is-visible');
       window.setTimeout(() => {
         loader.classList.remove('is-visible');
-        renderMonitoring();
+        renderMonitoring({ direction, subTabOnly: true });
       }, 130);
     };
 
@@ -4679,9 +4805,10 @@
 
     document.querySelectorAll('[data-cal-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const direction = window.LabSpaceMotion?.tabDirection?.(btn);
         state.calendarMode = btn.dataset.calMode;
         saveState();
-        renderMonitoring();
+        renderMonitoring({ direction, subTabOnly: true });
       });
     });
 
@@ -4759,6 +4886,7 @@
         const tabBtn = e.target.closest('[data-room-tab]');
         if (!tabBtn) return;
         const target = tabBtn.dataset.roomTab;
+        const direction = window.LabSpaceMotion?.tabDirection?.(tabBtn);
         if (target === 'all') {
           if (state.monitoringTab === 'all') {
             state.monitoringTab = state.lastRoomTab || String(state.labs[0]?.id || '1');
@@ -4771,7 +4899,7 @@
           state.monitoringTab = target;
         }
         saveState();
-        renderMonitoring();
+        renderMonitoring({ direction });
       });
     }
 
@@ -4807,9 +4935,10 @@
       }
       const subTabBtn = e.target.closest('[data-room-subtab]');
       if (subTabBtn) {
+        const direction = window.LabSpaceMotion?.tabDirection?.(subTabBtn);
         state.roomSubTab = subTabBtn.dataset.roomSubtab === 'specs' ? 'specs' : 'schedule';
         saveState();
-        renderMonitoring({ animate: false });
+        renderMonitoring({ direction, subTabOnly: true });
         return;
       }
       const weekCell = e.target.closest('[data-pick-date]');
@@ -4869,7 +4998,7 @@
       const endSel = document.getElementById(endId);
       if (!startSel || !endSel) return;
       startSel.addEventListener('change', () => {
-        const startMins = parseTimeMinutes(startSel.value);
+        const startMins = timeToMin(startSel.value);
         if (Number.isNaN(startMins)) return;
         const nextHour = Math.min(21, Math.floor(startMins / 60) + 1);
         const nextVal = `${String(nextHour).padStart(2, '0')}:00`;
@@ -4892,7 +5021,12 @@
     ['finder-date', 'finder-duration', 'finder-min-pc', 'finder-keyword'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('change', renderSmartFinder);
+      el.addEventListener('change', () => {
+        renderSmartFinder();
+        if (el.matches('select, [type=date]')) {
+          window.LabSpaceMotion?.animateTab?.(document.querySelector('#finder-results-grid:not([hidden]), #finder-empty:not([hidden])'));
+        }
+      });
       el.addEventListener('input', renderSmartFinder);
     });
 
@@ -4907,9 +5041,6 @@
         document.getElementById('res-selesai').value = slotBtn.dataset.finderEnd;
         const minPcVal = document.getElementById('finder-min-pc')?.value;
         if (minPcVal) document.getElementById('res-peserta').value = minPcVal;
-        ['res-lab', 'res-mulai', 'res-selesai'].forEach((id) => {
-          document.getElementById(id).dispatchEvent(new Event('change', { bubbles: true }));
-        });
         switchView('reservasi', slotBtn);
       });
     }
@@ -4936,6 +5067,11 @@
     const walletGrid = document.getElementById('tickets-wallet-grid');
     if (walletGrid) {
       walletGrid.addEventListener('click', (e) => {
+        const icsBtn = e.target.closest('[data-download-ics]');
+        if (icsBtn) {
+          downloadReservationIcs(Number(icsBtn.dataset.downloadIcs));
+          return;
+        }
         const btn = e.target.closest('[data-view-ticket]');
         if (!btn) return;
         openPermitModal(Number(btn.dataset.viewTicket), btn);
@@ -5005,6 +5141,7 @@
         state.mineFilter = btn.dataset.mineFilter;
         saveState();
         renderMineTable();
+        window.LabSpaceMotion?.animateTab?.(document.querySelector('#mine-table-wrap:not([hidden]), #mine-empty:not([hidden])'));
       });
     });
 
@@ -5229,6 +5366,102 @@
       );
     });
 
+    const checkinForm = document.getElementById('form-ticket-checkin');
+    const checkinResult = document.getElementById('ticket-checkin-result');
+    const checkinInput = document.getElementById('ticket-checkin-input');
+    const renderCheckinLookup = (queryRaw) => {
+      if (!checkinResult || currentRole() !== 'laboran') return;
+      const q = String(queryRaw || '').trim().toUpperCase();
+      if (!q) {
+        checkinResult.hidden = true;
+        checkinResult.innerHTML = '';
+        return;
+      }
+      const fields = q.split('|').map((part) => part.trim());
+      const code = fields.length === 1 ? q : fields[1];
+      const matches = state.reservasis.filter((x) => x.kode_tiket?.toUpperCase().includes(code));
+      let r = matches.find((x) => x.kode_tiket.toUpperCase() === code);
+      if (fields.length > 1 && r) {
+        const room = state.labs.find((l) => l.id === r.lab_id);
+        const expected = ticketPayload(r, room).toUpperCase().split('|').map((part) => part.trim());
+        if (fields.length !== expected.length || fields.some((part, i) => part !== expected[i])) r = null;
+      } else if (fields.length === 1 && matches.length === 1) {
+        r = matches[0];
+      }
+      if (!r) {
+        checkinResult.hidden = false;
+        checkinResult.innerHTML = `<div class="checkin-result-meta">
+          <strong>${isId() ? 'Tiket tidak ditemukan' : 'Ticket not found'}</strong>
+          <span class="field-hint">${isId() ? `Tidak ada reservasi dengan kode "${escapeHtml(q)}".` : `No reservation matched code "${escapeHtml(q)}".`}</span>
+        </div>`;
+        return;
+      }
+      const lab = state.labs.find((l) => l.id === r.lab_id);
+      const keyStatusText = r.keyReturnedAt
+        ? (isId() ? `Kunci sudah dikembalikan (${r.keyReturnedAt})` : `Key returned (${r.keyReturnedAt})`)
+        : r.checkedInAt
+        ? (isId() ? `Kunci sedang dibawa mahasiswa sejak ${r.checkedInAt}` : `Room key issued since ${r.checkedInAt}`)
+        : r.status === 'approved'
+        ? ticketState(r) !== 'ready' ? ticketLabel(r) : (isId() ? 'Disetujui · Siap serah-terima kunci' : 'Approved · Ready for key handover')
+        : (isId() ? `Status saat ini: ${r.status.toUpperCase()}` : `Current status: ${r.status.toUpperCase()}`);
+
+      let actionBtn = '';
+      if (ticketState(r) === 'ready') {
+        actionBtn = `<button type="button" class="btn btn-success btn-sm" data-checkin-issue="${r.id}">${isId() ? 'Serahkan Kunci (Check-In)' : 'Issue Room Key (Check-In)'}</button>`;
+      } else if (ticketState(r) === 'issued') {
+        actionBtn = `<button type="button" class="btn btn-primary btn-sm" data-checkin-return="${r.id}">${isId() ? 'Tandai Kunci Kembali' : 'Mark Key Returned'}</button>`;
+      }
+
+      checkinResult.hidden = false;
+      checkinResult.innerHTML = `<div class="checkin-result-meta">
+        <div><span class="mono" style="font-weight:700;">${escapeHtml(r.kode_tiket)}</span> &middot; <strong>${escapeHtml(r.pemohon_nama)}</strong> (${escapeHtml(r.pemohon_nim)})</div>
+        <span class="field-hint">${escapeHtml(lab ? `${lab.kode} (${labDisplayName(lab)})` : '-')} &middot; ${escapeHtml(formatDisplayDate(r.tanggal))} &middot; ${escapeHtml(r.jam_mulai)} - ${escapeHtml(r.jam_selesai)} WIB</span>
+        <span class="field-hint">${escapeHtml(keyStatusText)}</span>
+      </div>
+      <div class="checkin-result-actions">
+        ${statusBadgeHtml(r.status)}
+        ${r.status === 'approved' ? `<button type="button" class="btn btn-secondary btn-sm" data-view-permit="${r.id}">${isId() ? 'Lihat Surat' : 'View Permit'}</button>` : ''}
+        ${actionBtn}
+      </div>`;
+    };
+    if (checkinForm && checkinResult && checkinInput) {
+      checkinInput.addEventListener('input', () => renderCheckinLookup(''));
+      checkinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderCheckinLookup(checkinInput.value);
+      });
+      checkinResult.addEventListener('click', (e) => {
+        if (currentRole() !== 'laboran') return;
+        const permitBtn = e.target.closest('[data-view-permit]');
+        if (permitBtn) {
+          openPermitModal(permitBtn.dataset.viewPermit, permitBtn);
+          return;
+        }
+        const issueBtn = e.target.closest('[data-checkin-issue]');
+        if (issueBtn) {
+          const r = state.reservasis.find((x) => x.id === Number(issueBtn.dataset.checkinIssue));
+          if (!r || ticketState(r) !== 'ready') return renderCheckinLookup(checkinInput.value);
+          r.checkedInAt = `${getWibNow().hhmm} WIB`;
+          r.checkedInBy = currentUser()?.name || 'Laboran';
+          saveState();
+          renderLaboranPanels();
+          renderCheckinLookup(r.kode_tiket);
+          showGlobalFeedback(isId() ? `Kunci diserahkan untuk tiket ${r.kode_tiket}.` : `Room key issued for ticket ${r.kode_tiket}.`);
+          return;
+        }
+        const returnBtn = e.target.closest('[data-checkin-return]');
+        if (returnBtn) {
+          const r = state.reservasis.find((x) => x.id === Number(returnBtn.dataset.checkinReturn));
+          if (!r || ticketState(r) !== 'issued') return;
+          r.keyReturnedAt = `${getWibNow().hhmm} WIB`;
+          saveState();
+          renderLaboranPanels();
+          renderCheckinLookup(r.kode_tiket);
+          showGlobalFeedback(isId() ? `Kunci untuk tiket ${r.kode_tiket} ditandai sudah kembali.` : `Key marked returned for ticket ${r.kode_tiket}.`);
+        }
+      });
+    }
+
     document.getElementById('btn-add-lab').addEventListener('click', (e) => {
       document.getElementById('lab-crud-id').value = '';
       document.getElementById('form-lab-crud').reset();
@@ -5241,6 +5474,7 @@
         state.verifFilter = btn.dataset.verifFilter;
         saveState();
         renderLaboranPanels();
+        window.LabSpaceMotion?.animateTab?.(document.querySelector('#verifikasi-table-wrap:not([hidden]), #verifikasi-empty:not([hidden])'));
       });
     });
 
@@ -5752,6 +5986,13 @@
       });
     }
 
+    const downloadIcsBtn = document.getElementById('btn-download-ics');
+    if (downloadIcsBtn) {
+      downloadIcsBtn.addEventListener('click', () => {
+        if (activePermitId) downloadReservationIcs(activePermitId);
+      });
+    }
+
     const copyPermitBtn = document.getElementById('btn-copy-permit-code');
     if (copyPermitBtn) {
       copyPermitBtn.addEventListener('click', async () => {
@@ -5794,27 +6035,6 @@
         if (e.target === backdrop) closeModal(backdrop.id);
       });
     });
-
-    document.addEventListener('pointerdown', (e) => {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const target = e.target.closest('.btn, .support-fab, .cf-nav-item, .drawer-nav-item, .support-mode-btn, .support-prompt-chip, .chip-btn, .seg-btn, .stepper-btn, .icon-btn, .nav-tab, .subtab-btn, .slot-cell, .week-day-cell, .btn-ghost-pill, .mob-nav-btn, .auth-tab-btn, .mobile-menu-btn, .lang-btn');
-      if (!target || target.disabled) return;
-      target.classList.add('is-pressed');
-      window.setTimeout(() => target.classList.remove('is-pressed'), 160);
-      const rect = target.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height) * 1.25;
-      const cx = e.clientX || rect.left + rect.width / 2;
-      const cy = e.clientY || rect.top + rect.height / 2;
-      const ripple = document.createElement('span');
-      ripple.className = 'btn-ripple';
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      ripple.style.left = `${cx - rect.left - size / 2}px`;
-      ripple.style.top = `${cy - rect.top - size / 2}px`;
-      target.querySelectorAll('.btn-ripple').forEach((old) => old.remove());
-      target.appendChild(ripple);
-      window.setTimeout(() => ripple.remove(), 520);
-    }, { passive: true });
 
     document.querySelectorAll('[data-support-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -5935,13 +6155,13 @@
       });
     }
 
-    const fabBtn = document.getElementById('btn-support-fab');
+    const supportBtn = document.getElementById('btn-support-fab');
     const supportWidget = document.getElementById('support-widget');
     const closeSupportBtn = document.getElementById('btn-close-support');
     const openSupport = (open = true) => {
-      if (!supportWidget || !fabBtn) return;
+      if (!supportWidget || !supportBtn) return;
       supportWidget.hidden = !open;
-      fabBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      supportBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) {
         renderSupportCenter();
         const inp = state.supportMode === 'cs'
@@ -5950,15 +6170,18 @@
         if (inp) inp.focus();
       }
     };
-    if (fabBtn) {
-      fabBtn.addEventListener('click', () => {
-        openSupport(supportWidget ? supportWidget.hidden : true);
-      });
-    }
+    supportBtn.addEventListener('click', () => openSupport(supportWidget.hidden));
+    // Keep the header overlays mutually exclusive.
+    const dismissSupport = () => {
+      if (!supportWidget.hidden) openSupport(false);
+    };
+    notifBtn.addEventListener('click', dismissSupport);
+    headerSearchInput.addEventListener('focus', dismissSupport);
+    document.getElementById('btn-open-drawer').addEventListener('click', dismissSupport);
     if (closeSupportBtn) {
       closeSupportBtn.addEventListener('click', () => {
         openSupport(false);
-        if (fabBtn) fabBtn.focus();
+        if (supportBtn) supportBtn.focus();
       });
     }
     const landingOpenAiBtn = document.getElementById('btn-landing-open-ai');
@@ -5987,6 +6210,12 @@
         if (details._faqAnim) {
           details._faqAnim.cancel();
           details._faqAnim = null;
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          details.open = !details.open;
+          details.classList.remove('is-closing');
+          details.classList.toggle('is-expanded', details.open);
+          return;
         }
         const cs = window.getComputedStyle(details);
         const padY = parseFloat(cs.paddingTop || '0') + parseFloat(cs.paddingBottom || '0') + 2;
@@ -6035,7 +6264,10 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        openSupport(false);
+        if (!supportWidget.hidden) {
+          openSupport(false);
+          supportBtn.focus({ preventScroll: true });
+        }
         document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => closeModal(m.id));
         if (document.getElementById('mobile-drawer').classList.contains('is-open')) closeDrawer();
         const np = document.getElementById('notif-popover');
@@ -6149,6 +6381,7 @@
         obs.observe(sel, { childList: true, subtree: true, characterData: true, attributes: true });
       }
       sel.addEventListener('change', syncTriggerAndMenu);
+      sel.addEventListener('sync-label', syncTriggerAndMenu);
 
       trigger.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -6213,12 +6446,9 @@
       }
     }
     document.documentElement.classList.remove('ls-booting');
-    if (state.activeView === 'landing' && window.ScrollTrigger) {
-      window.ScrollTrigger.refresh();
-    }
 
     window.setInterval(() => {
-      updateLiveClocks();
+      updateLiveClocks({ refreshLanding: true });
       if (state.activeView === 'monitoring') renderMonitoring({ animate: false });
     }, 15000);
   }

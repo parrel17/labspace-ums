@@ -76,4 +76,13 @@ class JadwalRutinTest extends TestCase
             ->pluck('lab_id')->all();
         $this->assertSame([$lab->id], $ids);
     }
+
+    public function test_detects_partial_overlap(): void
+    {
+        $lab = $this->createLab();
+        $this->createSchedule($lab->id, 1, '08:00', '10:00');
+        $this->assertTrue(JadwalRutin::overlapping(
+            $lab->id, 1, '09:00', '11:00'
+        )->exists());
+    }
 }

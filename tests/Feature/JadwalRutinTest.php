@@ -45,4 +45,14 @@ class JadwalRutinTest extends TestCase
         $this->assertSame('08:00', $rows->first()->jam_mulai);
         $this->assertSame('10:00', $rows->first()->jam_selesai);
     }
+
+    public function test_orders_by_start_time(): void
+    {
+        $lab = $this->createLab();
+        $this->createSchedule($lab->id, 1, '13:00', '15:00');
+        $this->createSchedule($lab->id, 1, '08:00', '10:00');
+        $times = JadwalRutin::forLabDay($lab->id, 1)
+            ->pluck('jam_mulai')->all();
+        $this->assertSame(['08:00', '13:00'], $times);
+    }
 }

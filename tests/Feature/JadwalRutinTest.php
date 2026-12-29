@@ -94,4 +94,16 @@ class JadwalRutinTest extends TestCase
             $lab->id, 1, '07:00', '11:00'
         )->exists());
     }
+
+    public function test_allows_adjacent_slots(): void
+    {
+        $lab = $this->createLab();
+        $this->createSchedule($lab->id, 1, '08:00', '10:00');
+        $this->assertFalse(JadwalRutin::overlapping(
+            $lab->id, 1, '07:00', '08:00'
+        )->exists());
+        $this->assertFalse(JadwalRutin::overlapping(
+            $lab->id, 1, '10:00', '12:00'
+        )->exists());
+    }
 }

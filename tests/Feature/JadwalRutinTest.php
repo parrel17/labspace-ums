@@ -65,4 +65,15 @@ class JadwalRutinTest extends TestCase
             ->pluck('hari')->all();
         $this->assertSame([1], $days);
     }
+
+    public function test_filters_other_labs(): void
+    {
+        $lab = $this->createLab();
+        $other = $this->createLab('J.2.2');
+        $this->createSchedule($lab->id, 1, '08:00', '10:00');
+        $this->createSchedule($other->id, 1, '08:00', '10:00');
+        $ids = JadwalRutin::forLabDay($lab->id, 1)
+            ->pluck('lab_id')->all();
+        $this->assertSame([$lab->id], $ids);
+    }
 }

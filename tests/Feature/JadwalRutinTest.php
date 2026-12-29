@@ -1,0 +1,48 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\JadwalRutin;
+use App\Models\Lab;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class JadwalRutinTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function createLab(string $kode = 'J.2.1'): Lab
+    {
+        return Lab::create([
+            'kode_lab' => $kode,
+            'nama_lab' => "Laboratorium $kode",
+            'kapasitas_pc' => 40,
+            'spesifikasi' => 'VS Code, Docker Desktop',
+            'status' => 'aktif',
+        ]);
+    }
+
+    private function createSchedule(
+        int $labId, int $hari, string $mulai, string $selesai
+    ): JadwalRutin {
+        return JadwalRutin::create([
+            'lab_id' => $labId,
+            'kelas' => 'A',
+            'mata_kuliah' => 'Framework Web Programming',
+            'pengampu' => 'Laboran TI',
+            'hari' => $hari,
+            'jam_mulai' => $mulai,
+            'jam_selesai' => $selesai,
+        ]);
+    }
+
+    public function test_finds_lab_day_schedule(): void
+    {
+        $lab = $this->createLab();
+        $this->createSchedule($lab->id, 1, '08:00', '10:00');
+        $rows = JadwalRutin::forLabDay($lab->id, 1)->get();
+        $this->assertCount(1, $rows);
+        $this->assertSame('08:00', $rows->first()->jam_mulai);
+        $this->assertSame('10:00', $rows->first()->jam_selesai);
+    }
+}
